@@ -24,19 +24,20 @@ let toastTimer;
 let chordIndex = 0;
 
 
-const youtubeIds = [
-  'R6JsNEKvfuU',
-  'UcBfDtZN4UI',
-  'FI9kclMapEk',
-  '05ilRJsb0QE',
-  'X7wC9-mM2TA',
-  'ipDp8Ishe3s',
-  'mFzuYJmLYJg',
+const youtubeTracks = [
+  { id: 'R6JsNEKvfuU', title: 'Рюмка водки на столе', artist: 'Григорий Лепс' },
+  { id: 'UcBfDtZN4UI', title: 'Из-за тебя', artist: 'Акмаль' },
+  { id: 'FI9kclMapEk', title: 'По полюшку', artist: 'Акмаль' },
+  { id: '05ilRJsb0QE', title: 'Раневская', artist: 'Акмаль' },
+  { id: 'X7wC9-mM2TA', title: 'Терминатор', artist: 'Григорий Лепс' },
+  { id: 'ipDp8Ishe3s', title: 'Экспанат', artist: 'Мия Бойка' },
+  { id: 'mFzuYJmLYJg', title: 'prime', artist: '' },
 ];
 const youtubeList = $('#youtube-track-list');
 const youtubePlayer = $('#youtube-player');
 const youtubeStatus = $('#youtube-status');
-youtubeIds.forEach((videoId, index) => {
+const trackLabel = (track) => track.artist ? `${track.title} — ${track.artist}` : track.title;
+youtubeTracks.forEach((track, index) => {
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'youtube-track-row';
@@ -47,18 +48,18 @@ youtubeIds.forEach((videoId, index) => {
   const copy = document.createElement('span');
   copy.className = 'apple-song-copy';
   const title = document.createElement('strong');
-  title.textContent = `Видео ${index + 1}`;
-  const source = document.createElement('small');
-  source.textContent = 'YouTube · ссылка от тебя';
+  title.textContent = track.title;
+  const artist = document.createElement('small');
+  artist.textContent = track.artist || 'YouTube';
   const action = document.createElement('span');
   action.className = 'apple-song-action';
   action.textContent = '▶ Слушать здесь';
-  copy.append(title, source);
+  copy.append(title, artist);
   button.append(number, copy, action);
   button.addEventListener('click', () => {
-    youtubePlayer.src = `https://www.youtube-nocookie.com/embed/${videoId}?rel=0&playsinline=1`;
-    youtubePlayer.title = `YouTube — видео ${index + 1}`;
-    youtubeStatus.textContent = `Видео ${index + 1} из ${youtubeIds.length}`;
+    youtubePlayer.src = `https://www.youtube-nocookie.com/embed/${track.id}?rel=0&playsinline=1`;
+    youtubePlayer.title = `YouTube — ${trackLabel(track)}`;
+    youtubeStatus.textContent = `${index + 1} из ${youtubeTracks.length} · ${trackLabel(track)}`;
     $$('.youtube-track-row').forEach((row) => row.setAttribute('aria-pressed', String(row === button)));
   });
   youtubeList.append(button);
