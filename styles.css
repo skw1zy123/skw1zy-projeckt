@@ -5,12 +5,4 @@
 @media(max-width:380px){.main-content{padding:0 16px}.intro-row h1{font-size:31px}.featured-playlist{height:260px;padding:20px}.hero-disc{right:-55px;transform:scale(.72)}.hero-footer{left:20px;top:200px}.featured-playlist h2{font-size:33px}.hero-duration{font-size:8px}.collection-grid{gap:16px 9px}.cover-word{font-size:16px}.player{padding:0 9px;grid-template-columns:minmax(0,1fr) 137px}.player-center{width:137px}.player-controls{gap:9px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
-/* User-shared Mimose tracks: keep playback embedded and load only the chosen frame. */
-.mimose-player-card{margin:16px 0 22px;padding:12px;border:1px solid #e5e4dc;border-radius:9px;background:#eeeee8;overflow:hidden}
-.mimose-player-card iframe{display:block;width:100%;height:300px;border:0;border-radius:6px;background:#f8f7f3}
-.mimose-player-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 2px 0;color:#92948b;font-size:9px}
-.mimose-player-footer .mimose-hint{color:#72766b;text-align:right}
-.mimose-song-row{width:100%;border:0;background:transparent;text-align:left;cursor:pointer;font-family:inherit}
-.mimose-song-row[aria-pressed="true"]{background:#e9ebdf}
-.mimose-song-row[aria-pressed="true"] .apple-song-action{color:#52682a}
-@media(max-width:720px){.mimose-player-card{padding:8px}.mimose-player-card iframe{height:260px}.mimose-player-footer{font-size:8px}}
+.tracks-empty-state{margin:16px 0;padding:20px;border:1px solid #e5e4dc;border-radius:9px;background:#eeeee8;color:#777a70;font-size:11px;line-height:1.7}

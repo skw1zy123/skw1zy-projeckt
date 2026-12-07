@@ -23,49 +23,6 @@ let progressTimer;
 let toastTimer;
 let chordIndex = 0;
 
-const mimoseTracks = [
-  'https://mimose.fun/t/3DhRc7xVIHE8D5-tBpxOIRGFl-gCsUFD',
-  'https://mimose.fun/t/kxsFF0mTDOuKMjn-hivPKkr87NOCnRxG',
-  'https://mimose.fun/t/eH0cSbywqdywDDDs1scM0RRAroz46Cux',
-  'https://mimose.fun/t/OmkE4AcpQ60uVtdCabX9oolYwp4Hl-wl',
-  'https://mimose.fun/t/ONtq9vhEvW8eqfksvM8k90c64mF1LK53',
-  'https://mimose.fun/t/vttXx4goQzGThSfCLeU78VguwVGYvDTm',
-  'https://mimose.fun/t/E5i-Q5cu4WjrA-JvB5kpgEH5F2CSbOpP',
-  'https://mimose.fun/t/KTK608Hw1fcaWqVCyM0wg707frfW5Ppx',
-  'https://mimose.fun/t/CSJ6037bboq4JmEGsN4IhKaidK1BhSmj',
-];
-
-const mimoseList = $('#mimose-track-list');
-const mimosePlayer = $('#mimose-player');
-const mimoseStatus = $('#mimose-status');
-mimoseTracks.forEach((url, index) => {
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className = 'apple-song-row mimose-song-row';
-  button.setAttribute('aria-pressed', String(index === 0));
-  const number = document.createElement('span');
-  number.className = 'apple-song-number';
-  number.textContent = String(index + 1).padStart(2, '0');
-  const copy = document.createElement('span');
-  copy.className = 'apple-song-copy';
-  const title = document.createElement('strong');
-  title.textContent = `Трек ${index + 1}`;
-  const source = document.createElement('small');
-  source.textContent = 'Mimose · ссылка от тебя';
-  const action = document.createElement('span');
-  action.className = 'apple-song-action';
-  action.textContent = '▶ Слушать здесь';
-  copy.append(title, source);
-  button.append(number, copy, action);
-  button.addEventListener('click', () => {
-    mimosePlayer.src = url;
-    mimosePlayer.title = `Встроенный плеер Mimose — трек ${index + 1}`;
-    mimoseStatus.textContent = `Трек ${index + 1} из ${mimoseTracks.length}`;
-    $$('.mimose-song-row').forEach((row) => row.setAttribute('aria-pressed', String(row === button)));
-  });
-  mimoseList.append(button);
-});
-
 function showToast(message) {
   const toast = $('#toast');
   toast.textContent = message;
