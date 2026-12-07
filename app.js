@@ -23,53 +23,49 @@ let progressTimer;
 let toastTimer;
 let chordIndex = 0;
 
-const appleTracks = [
-  { title: 'Рюмка водки на столе', artist: 'Григорий Лепс' },
-  { title: 'Самый лучший день', artist: 'Григорий Лепс' },
-  { title: 'Я поднимаю руки', artist: '' },
-  { title: 'Натали', artist: 'Григорий Лепс' },
-  { title: 'Она не твоя', artist: 'Григорий Лепс, Стас Пьеха' },
-  { title: 'Зеркала', artist: 'Григорий Лепс, Ани Лорак', url: 'https://music.apple.com/ru/song/%D0%B7%D0%B5%D1%80%D0%BA%D0%B0%D0%BB%D0%B0-feat-%D0%B0%D0%BD%D0%B8-%D0%BB%D0%BE%D1%80%D0%B0%D0%BA/828405739' },
-  { title: 'Я тебе не верю', artist: 'Григорий Лепс, Ирина Аллегрова' },
-  { title: 'Орлы или Вороны', artist: 'Григорий Лепс, Максим Фадеев', url: 'https://music.apple.com/ru/song/%D0%BE%D1%80%D0%BB%D1%8B-%D0%B8%D0%BB%D0%B8-%D0%B2%D0%BE%D1%80%D0%BE%D0%BD%D1%8B-feat-%D0%BC%D0%B0%D0%BA%D1%81%D0%B8%D0%BC-%D1%84%D0%B0%D0%B4%D0%B5%D0%B5%D0%B2/1309636184' },
-  { title: 'Что ж ты натворила', artist: 'Григорий Лепс' },
-  { title: 'Вечерняя застольная', artist: 'Григорий Лепс, Александр Розенбаум, Иосиф Кобзон' },
-  { title: 'Обернитесь', artist: 'Григорий Лепс, Валерий Меладзе' },
-  { title: 'Я счастливый', artist: 'Григорий Лепс' },
-  { title: 'Парус', artist: 'Григорий Лепс' },
-  { title: 'Кольщик', artist: '' },
-  { title: 'Уходи по-английски', artist: 'Григорий Лепс, Ани Лорак' },
-  { title: 'Лондон', artist: 'Григорий Лепс, Тимати' },
-  { title: 'Терминатор', artist: 'Григорий Лепс' },
-  { title: 'Старый чёрт', artist: 'Григорий Лепс' },
-  { title: 'Крыса-ревность', artist: 'Григорий Лепс' },
-  { title: 'Я слушал дождь', artist: 'Григорий Лепс' },
-  { title: 'Царица', artist: 'ANNA ASTI', url: 'https://music.apple.com/ru/album/%D1%86%D0%B0%D1%80%D0%B8%D1%86%D0%B0/1695852449?i=1695852450' },
+const mimoseTracks = [
+  'https://mimose.fun/t/3DhRc7xVIHE8D5-tBpxOIRGFl-gCsUFD',
+  'https://mimose.fun/t/kxsFF0mTDOuKMjn-hivPKkr87NOCnRxG',
+  'https://mimose.fun/t/eH0cSbywqdywDDDs1scM0RRAroz46Cux',
+  'https://mimose.fun/t/OmkE4AcpQ60uVtdCabX9oolYwp4Hl-wl',
+  'https://mimose.fun/t/ONtq9vhEvW8eqfksvM8k90c64mF1LK53',
+  'https://mimose.fun/t/vttXx4goQzGThSfCLeU78VguwVGYvDTm',
+  'https://mimose.fun/t/E5i-Q5cu4WjrA-JvB5kpgEH5F2CSbOpP',
+  'https://mimose.fun/t/KTK608Hw1fcaWqVCyM0wg707frfW5Ppx',
+  'https://mimose.fun/t/CSJ6037bboq4JmEGsN4IhKaidK1BhSmj',
 ];
 
-const appleTrackList = $('#apple-track-list');
-appleTracks.forEach((track, index) => {
-  const link = document.createElement('a');
-  const query = `${track.title} ${track.artist}`.trim();
-  link.className = 'apple-song-row';
-  link.href = track.url || `https://music.apple.com/search?term=${encodeURIComponent(query)}`;
-  link.target = '_blank';
-  link.rel = 'noopener noreferrer';
+const mimoseList = $('#mimose-track-list');
+const mimosePlayer = $('#mimose-player');
+const mimoseOpen = $('#mimose-open');
+const mimoseStatus = $('#mimose-status');
+mimoseTracks.forEach((url, index) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'apple-song-row mimose-song-row';
+  button.setAttribute('aria-pressed', String(index === 0));
   const number = document.createElement('span');
   number.className = 'apple-song-number';
   number.textContent = String(index + 1).padStart(2, '0');
   const copy = document.createElement('span');
   copy.className = 'apple-song-copy';
   const title = document.createElement('strong');
-  title.textContent = track.title;
-  const artist = document.createElement('small');
-  artist.textContent = track.artist || 'Открыть поиск Apple Music';
+  title.textContent = `Трек ${index + 1}`;
+  const source = document.createElement('small');
+  source.textContent = 'Mimose · ссылка от тебя';
   const action = document.createElement('span');
   action.className = 'apple-song-action';
-  action.textContent = 'Apple Music ↗';
-  copy.append(title, artist);
-  link.append(number, copy, action);
-  appleTrackList.append(link);
+  action.textContent = '▶ Слушать здесь';
+  copy.append(title, source);
+  button.append(number, copy, action);
+  button.addEventListener('click', () => {
+    mimosePlayer.src = url;
+    mimosePlayer.title = `Встроенный плеер Mimose — трек ${index + 1}`;
+    mimoseOpen.href = url;
+    mimoseStatus.textContent = `Трек ${index + 1} из ${mimoseTracks.length}`;
+    $$('.mimose-song-row').forEach((row) => row.setAttribute('aria-pressed', String(row === button)));
+  });
+  mimoseList.append(button);
 });
 
 function showToast(message) {
