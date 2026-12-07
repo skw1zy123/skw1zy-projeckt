@@ -14,3 +14,56 @@
 .youtube-track-row:hover,.youtube-track-row[aria-pressed="true"]{background:#efeee7}
 .youtube-track-row[aria-pressed="true"] .apple-song-action{color:#52682a}
 @media(max-width:720px){.youtube-player-card{padding:8px}.youtube-player-card iframe{min-height:190px}.youtube-player-footer{font-size:8px}}
+
+/* Theme switch */
+:root[data-theme="dark"]{color-scheme:dark;--paper:#171a17;--ink:#e8ebe2;--muted:#a0a69a;--line:#353b34;--dark:#202720}
+:root[data-theme="dark"] body{background:var(--paper);color:var(--ink)}
+:root[data-theme="dark"] .sidebar{background:#202520;border-color:#353b34}
+:root[data-theme="dark"] .side-label,:root[data-theme="dark"] .profile-copy span,:root[data-theme="dark"] .side-note{color:#9da497}
+:root[data-theme="dark"] .nav-link,:root[data-theme="dark"] .playlist-link{color:#c1c7bb}
+:root[data-theme="dark"] .nav-link:hover,:root[data-theme="dark"] .playlist-link:hover{background:#30382f;color:#eef1e7}
+:root[data-theme="dark"] .nav-link.active{background:#39432e;color:#e7efcf}
+:root[data-theme="dark"] .nav-link.active .nav-icon{color:#c5df77}
+:root[data-theme="dark"] .profile-card{border-color:#3b4239}
+:root[data-theme="dark"] .avatar{background:#43503a;color:#ecf0df}
+:root[data-theme="dark"] .more-btn,:root[data-theme="dark"] .tiny-add{color:#bbc1b4}
+:root[data-theme="dark"] .topbar,:root[data-theme="dark"] .tracks-section,:root[data-theme="dark"] .page-footer{border-color:var(--line)}
+:root[data-theme="dark"] .breadcrumbs,:root[data-theme="dark"] .intro-copy,:root[data-theme="dark"] .section-eyebrow,:root[data-theme="dark"] .eyebrow{color:#a3aa9b}
+:root[data-theme="dark"] .crumb-current,:root[data-theme="dark"] .intro-copy span{color:#e2e6da}
+:root[data-theme="dark"] .search-box{background:#242a24;border-color:#394139;color:#c0c6b8}
+:root[data-theme="dark"] .search-box input{color:#eef0e8}
+:root[data-theme="dark"] .search-box input::placeholder,:root[data-theme="dark"] .search-box kbd{color:#a5ad9f}
+:root[data-theme="dark"] .search-box kbd{border-color:#454d43}
+:root[data-theme="dark"] .icon-button{color:#c0c6b8}
+:root[data-theme="dark"] .notification-dot{background:#d4ed65}
+:root[data-theme="dark"] .daily-pick{background:#292e28}
+:root[data-theme="dark"] .daily-topline,:root[data-theme="dark"] .daily-subtitle{color:#b5bcad}
+:root[data-theme="dark"] .daily-date,:root[data-theme="dark"] .daily-label{color:#9ca493}
+:root[data-theme="dark"] .daily-info h2{color:#f0f1e9}
+:root[data-theme="dark"] .section-heading h2 span{color:#c4dc7b}
+:root[data-theme="dark"] .text-link{color:#c1c7b9}
+:root[data-theme="dark"] .text-link span{color:#c5dd7c}
+:root[data-theme="dark"] .mood-tab{border-color:#3b4339;color:#c0c6b8}
+:root[data-theme="dark"] .mood-tab:hover{border-color:#77894a}
+:root[data-theme="dark"] .mood-tab.selected{background:#39452f;border-color:#39452f;color:#e5efc7}
+:root[data-theme="dark"] .card-copy p,:root[data-theme="dark"] .card-copy p span{color:#a8afa1}
+:root[data-theme="dark"] .save-button{color:#c0c6b8}
+:root[data-theme="dark"] .apple-list-heading{color:#a8afa1}
+:root[data-theme="dark"] .youtube-player-card{background:#242a24;border-color:#3a4238}
+:root[data-theme="dark"] .youtube-player-footer{color:#b6bdaf}
+:root[data-theme="dark"] .youtube-track-list{border-color:#3a4238}
+:root[data-theme="dark"] .youtube-track-row{border-color:#3a4238;color:#e8ebe2}
+:root[data-theme="dark"] .youtube-track-row:hover,:root[data-theme="dark"] .youtube-track-row[aria-pressed="true"]{background:#2d352c}
+:root[data-theme="dark"] .youtube-track-row small{color:#a7afa0}
+:root[data-theme="dark"] .youtube-track-row .apple-song-number{color:#a7afa0}
+:root[data-theme="dark"] .youtube-track-row .apple-song-action{color:#c4db7a}
+:root[data-theme="dark"] .demo-note{color:#aab1a3}
+:root[data-theme="dark"] .demo-note span{border-color:#66705f}
+:root[data-theme="dark"] .page-footer{color:#a0a69a}
+:root[data-theme="dark"] .player{background:#202520;border-color:#363d35;box-shadow:0 -5px 24px #0003}
+:root[data-theme="dark"] .player-track-copy span,:root[data-theme="dark"] .player-heart,:root[data-theme="dark"] .control-button,:root[data-theme="dark"] .player-right{color:#b5bdad}
+:root[data-theme="dark"] .progress-slider,:root[data-theme="dark"] .player-right input{background:linear-gradient(to right,#a7bf5b 0%,#a7bf5b var(--fill,0%),#42493f var(--fill,0%),#42493f 100%)}
+:root[data-theme="dark"] .theme-toggle:hover{background:#30382f;border-radius:50%}
+:root[data-theme="dark"] .toast{background:#dce6c6;color:#21271e}
+:root[data-theme="dark"] .empty-state{color:#b1b7aa}
+.theme-toggle span{display:block;font-size:18px;line-height:1}

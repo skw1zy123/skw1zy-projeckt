@@ -9,6 +9,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script>
+      try { if (localStorage.getItem('mellow-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (_) {}
+    </script>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -42,6 +45,7 @@
           <div class="breadcrumbs"><span id="local-date">Понедельник, 7 декабря</span><span class="crumb-sep">/</span><span class="crumb-current">Твоя музыка</span></div>
           <div class="top-actions">
             <label class="search-box"><span class="search-icon" aria-hidden="true">⌕</span><input type="search" id="search" placeholder="Найти настроение или трек" aria-label="Найти настроение или трек" /><kbd>⌘ K</kbd></label>
+            <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Переключить тему" aria-pressed="false" title="Переключить тему"><span id="theme-icon" aria-hidden="true">☼</span></button>
             <button class="icon-button bell-button" aria-label="Уведомления"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span class="notification-dot"></span></button>
           </div>
         </header>

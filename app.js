@@ -73,6 +73,22 @@ function showToast(message) {
   toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
 }
 
+const themeToggle = $('#theme-toggle');
+let activeTheme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+function setTheme(theme, notify = false) {
+  activeTheme = theme === 'dark' ? 'dark' : 'light';
+  const dark = activeTheme === 'dark';
+  document.documentElement.dataset.theme = activeTheme;
+  themeToggle.setAttribute('aria-pressed', String(dark));
+  themeToggle.setAttribute('aria-label', `Переключить тему; сейчас ${dark ? 'тёмная' : 'светлая'}`);
+  themeToggle.title = `Включить ${dark ? 'светлую' : 'тёмную'} тему`;
+  $('#theme-icon').textContent = dark ? '☾' : '☼';
+  try { localStorage.setItem('mellow-theme', activeTheme); } catch (_) {}
+  if (notify) showToast(`Включена ${dark ? 'тёмная' : 'светлая'} тема`);
+}
+setTheme(activeTheme);
+themeToggle.addEventListener('click', () => setTheme(activeTheme === 'dark' ? 'light' : 'dark', true));
+
 function getAudio() {
   if (!audioContext) {
     const Context = window.AudioContext || window.webkitAudioContext;
