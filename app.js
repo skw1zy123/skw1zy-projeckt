@@ -89,6 +89,86 @@ function setTheme(theme, notify = false) {
 setTheme(activeTheme);
 themeToggle.addEventListener('click', () => setTheme(activeTheme === 'dark' ? 'light' : 'dark', true));
 
+const chatPanel = $('#ai-chat-panel');
+const chatToggle = $('#ai-chat-toggle');
+const chatClose = $('#ai-chat-close');
+const chatForm = $('#ai-chat-form');
+const chatInput = $('#ai-chat-input');
+const chatMessages = $('#ai-chat-messages');
+const chatSend = $('#ai-chat-send');
+const chatSuggestions = $('#ai-chat-suggestions');
+const chatEndpoint = typeof window.MELLOW_CHAT_ENDPOINT === 'string' ? window.MELLOW_CHAT_ENDPOINT.trim() : '';
+const chatHistory = [];
+let chatBusy = false;
+if (!chatEndpoint) $('#ai-chat-footnote').textContent = 'Чат подготовлен; для ответов ИИ ещё нужен Worker и ключ Gemini. Не отправляй личные данные.';
+
+function setChatOpen(open) {
+  chatPanel.hidden = !open;
+  chatToggle.setAttribute('aria-expanded', String(open));
+  if (open) chatInput.focus();
+  else chatToggle.focus();
+}
+function addChatMessage(kind, text) {
+  const message = document.createElement('div');
+  message.className = `ai-chat-message ${kind === 'user' ? 'user-message' : 'assistant-message'}`;
+  message.textContent = text;
+  chatMessages.append(message);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+  return message;
+}
+async function sendChatMessage(value) {
+  const text = value.trim();
+  if (!text || chatBusy) return;
+  chatInput.value = '';
+  addChatMessage('user', text);
+  if (!chatEndpoint) {
+    addChatMessage('assistant', 'Чат пока не подключён к серверу ИИ. Нужны URL Cloudflare Worker и секретный ключ Gemini в настройках Cloudflare.');
+    return;
+  }
+
+  const nextHistory = [...chatHistory, { role: 'user', content: text }];
+  chatBusy = true;
+  chatInput.disabled = true;
+  chatSend.disabled = true;
+  chatSuggestions.hidden = true;
+  const loadingMessage = addChatMessage('assistant', 'Подбираю ответ…');
+  chatMessages.setAttribute('aria-busy', 'true');
+  try {
+    const response = await fetch(chatEndpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messages: nextHistory.slice(-12) }),
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok || typeof data.reply !== 'string') throw new Error(data.error || 'Не удалось получить ответ.');
+    loadingMessage.textContent = data.reply;
+    chatHistory.push({ role: 'user', content: text }, { role: 'assistant', content: data.reply });
+    if (chatHistory.length > 20) chatHistory.splice(0, chatHistory.length - 20);
+  } catch (_) {
+    loadingMessage.textContent = 'Не получилось связаться с ИИ. Проверь подключение и попробуй ещё раз.';
+  } finally {
+    chatBusy = false;
+    chatInput.disabled = false;
+    chatSend.disabled = false;
+    chatMessages.setAttribute('aria-busy', 'false');
+    chatInput.focus();
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+}
+chatToggle.addEventListener('click', () => setChatOpen(chatPanel.hidden));
+chatClose.addEventListener('click', () => setChatOpen(false));
+chatForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  sendChatMessage(chatInput.value);
+});
+chatSuggestions.addEventListener('click', (event) => {
+  const suggestion = event.target.closest('button');
+  if (suggestion) sendChatMessage(suggestion.textContent);
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !chatPanel.hidden) setChatOpen(false);
+});
+
 function getAudio() {
   if (!audioContext) {
     const Context = window.AudioContext || window.webkitAudioContext;

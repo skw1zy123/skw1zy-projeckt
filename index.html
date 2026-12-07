@@ -98,12 +98,26 @@
       </main>
     </div>
 
+    <div class="ai-chat-widget">
+      <section class="ai-chat-panel" id="ai-chat-panel" role="dialog" aria-labelledby="ai-chat-title" aria-modal="false" hidden>
+        <header class="ai-chat-header"><div><span class="ai-chat-kicker">MELLOW · AI</span><h2 id="ai-chat-title">Музыкальный помощник</h2></div><button class="ai-chat-close" id="ai-chat-close" type="button" aria-label="Закрыть чат">×</button></header>
+        <div class="ai-chat-messages" id="ai-chat-messages" role="log" aria-live="polite" aria-relevant="additions text">
+          <div class="ai-chat-message assistant-message">Привет! Подберу музыку под настроение и помогу выбрать, что включить.</div>
+        </div>
+        <div class="ai-chat-suggestions" id="ai-chat-suggestions"><button type="button">Хочу что-то спокойное</button><button type="button">Что включить вечером?</button></div>
+        <form class="ai-chat-form" id="ai-chat-form"><label class="visually-hidden" for="ai-chat-input">Твоё сообщение</label><textarea id="ai-chat-input" rows="1" maxlength="1200" placeholder="Напиши сообщение…"></textarea><button id="ai-chat-send" type="submit" aria-label="Отправить сообщение"><span aria-hidden="true">↑</span></button></form>
+        <p class="ai-chat-footnote" id="ai-chat-footnote">ИИ может ошибаться. Не отправляй личные данные.</p>
+      </section>
+      <button class="ai-chat-launch" id="ai-chat-toggle" type="button" aria-controls="ai-chat-panel" aria-expanded="false"><span class="ai-chat-spark" aria-hidden="true">✳</span><span>Спросить ИИ</span></button>
+    </div>
+
     <aside class="player" aria-label="Синтезированное демо Mellow">
       <div class="player-track"><div class="player-cover mini-amber" id="player-cover">☼</div><div class="player-track-copy"><strong id="player-title">Демо-превью</strong><span id="player-artist">Синтезированный звук</span></div><button class="player-heart" id="player-save" aria-label="Сохранить трек" aria-pressed="false">♡</button></div>
       <div class="player-center"><div class="player-controls"><button class="control-button" id="shuffle-control" aria-label="Перемешать">⤨</button><button class="control-button" id="previous" aria-label="Предыдущий трек">|◀</button><button class="main-play" id="play-pause" aria-label="Воспроизвести"><span id="play-symbol">▶</span></button><button class="control-button" id="next" aria-label="Следующий трек">▶|</button><button class="control-button repeat-control" id="repeat" aria-label="Повтор выключен" aria-pressed="false">↻</button></div><div class="progress-row"><span id="current-time">0:00</span><input id="progress" class="progress-slider" type="range" min="0" max="100" value="0" aria-label="Позиция воспроизведения" /><span id="total-time">0:18</span></div></div>
       <div class="player-right"><span class="sound-wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="volume-icon">◖</span><input id="volume" type="range" min="0" max="100" value="55" aria-label="Громкость" /></div>
     </aside>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="chat-config.js"></script>
     <script src="app.js"></script>
   </body>
 </html>

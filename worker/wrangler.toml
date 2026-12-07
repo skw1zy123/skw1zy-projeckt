@@ -1,0 +1,14 @@
+name = "mellow-ai-chat"
+main = "src/index.js"
+compatibility_date = "2026-12-07"
+workers_dev = true
+
+[[unsafe.bindings]]
+name = "CHAT_RATE_LIMITER"
+type = "ratelimit"
+namespace_id = "1001"
+simple = { limit = 15, period = 60 }
+
+[vars]
+GEMINI_MODEL = "gemini-2.5-flash"
+ALLOWED_ORIGINS = "https://skw1zy123.github.io"
