@@ -1,9 +1,12 @@
 const tracks = [
-  { title: 'Тёплый свет', artist: 'Алина Орлова', palette: 'mini-amber', glyph: '☼', notes: [261.63, 329.63, 392, 493.88] },
-  { title: 'Тихие улицы', artist: 'Соня Море', palette: 'mini-pink', glyph: '◌', notes: [220, 261.63, 329.63, 392] },
-  { title: 'Внутри тишины', artist: 'Кедр Ливанский', palette: 'mini-blue', glyph: '✳', notes: [196, 246.94, 293.66, 369.99] },
-  { title: 'Свет в окне', artist: 'Леван', palette: 'mini-amber', glyph: '☼', notes: [246.94, 293.66, 369.99, 440] },
+  { title: 'Демо-превью', artist: 'Синтезированный звук', palette: 'mini-amber', glyph: '☼', notes: [261.63, 329.63, 392, 493.88] },
+  { title: 'Демо-превью', artist: 'Синтезированный звук', palette: 'mini-pink', glyph: '◌', notes: [220, 261.63, 329.63, 392] },
+  { title: 'Демо-превью', artist: 'Синтезированный звук', palette: 'mini-blue', glyph: '✳', notes: [196, 246.94, 293.66, 369.99] },
+  { title: 'Демо-превью', artist: 'Синтезированный звук', palette: 'mini-amber', glyph: '☼', notes: [246.94, 293.66, 369.99, 440] },
 ];
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+const formatTime = (value) => `${Math.floor(value / 60)}:${String(Math.floor(value % 60)).padStart(2, '0')}`;
 const duration = 18;
 const amsterdamClock = new Intl.DateTimeFormat('ru-RU', { timeZone: 'Europe/Amsterdam', hour: '2-digit', minute: '2-digit' });
 const amsterdamDate = new Intl.DateTimeFormat('ru-RU', { timeZone: 'Europe/Amsterdam', weekday: 'long', day: 'numeric', month: 'long' });
@@ -19,9 +22,55 @@ let chordTimer;
 let progressTimer;
 let toastTimer;
 let chordIndex = 0;
-const $ = (selector, root = document) => root.querySelector(selector);
-const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
-const formatTime = (value) => `${Math.floor(value / 60)}:${String(Math.floor(value % 60)).padStart(2, '0')}`;
+
+const appleTracks = [
+  { title: 'Рюмка водки на столе', artist: 'Григорий Лепс' },
+  { title: 'Самый лучший день', artist: 'Григорий Лепс' },
+  { title: 'Я поднимаю руки', artist: '' },
+  { title: 'Натали', artist: 'Григорий Лепс' },
+  { title: 'Она не твоя', artist: 'Григорий Лепс, Стас Пьеха' },
+  { title: 'Зеркала', artist: 'Григорий Лепс, Ани Лорак', url: 'https://music.apple.com/ru/song/%D0%B7%D0%B5%D1%80%D0%BA%D0%B0%D0%BB%D0%B0-feat-%D0%B0%D0%BD%D0%B8-%D0%BB%D0%BE%D1%80%D0%B0%D0%BA/828405739' },
+  { title: 'Я тебе не верю', artist: 'Григорий Лепс, Ирина Аллегрова' },
+  { title: 'Орлы или Вороны', artist: 'Григорий Лепс, Максим Фадеев', url: 'https://music.apple.com/ru/song/%D0%BE%D1%80%D0%BB%D1%8B-%D0%B8%D0%BB%D0%B8-%D0%B2%D0%BE%D1%80%D0%BE%D0%BD%D1%8B-feat-%D0%BC%D0%B0%D0%BA%D1%81%D0%B8%D0%BC-%D1%84%D0%B0%D0%B4%D0%B5%D0%B5%D0%B2/1309636184' },
+  { title: 'Что ж ты натворила', artist: 'Григорий Лепс' },
+  { title: 'Вечерняя застольная', artist: 'Григорий Лепс, Александр Розенбаум, Иосиф Кобзон' },
+  { title: 'Обернитесь', artist: 'Григорий Лепс, Валерий Меладзе' },
+  { title: 'Я счастливый', artist: 'Григорий Лепс' },
+  { title: 'Парус', artist: 'Григорий Лепс' },
+  { title: 'Кольщик', artist: '' },
+  { title: 'Уходи по-английски', artist: 'Григорий Лепс, Ани Лорак' },
+  { title: 'Лондон', artist: 'Григорий Лепс, Тимати' },
+  { title: 'Терминатор', artist: 'Григорий Лепс' },
+  { title: 'Старый чёрт', artist: 'Григорий Лепс' },
+  { title: 'Крыса-ревность', artist: 'Григорий Лепс' },
+  { title: 'Я слушал дождь', artist: 'Григорий Лепс' },
+  { title: 'Царица', artist: 'ANNA ASTI', url: 'https://music.apple.com/ru/album/%D1%86%D0%B0%D1%80%D0%B8%D1%86%D0%B0/1695852449?i=1695852450' },
+];
+
+const appleTrackList = $('#apple-track-list');
+appleTracks.forEach((track, index) => {
+  const link = document.createElement('a');
+  const query = `${track.title} ${track.artist}`.trim();
+  link.className = 'apple-song-row';
+  link.href = track.url || `https://music.apple.com/search?term=${encodeURIComponent(query)}`;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  const number = document.createElement('span');
+  number.className = 'apple-song-number';
+  number.textContent = String(index + 1).padStart(2, '0');
+  const copy = document.createElement('span');
+  copy.className = 'apple-song-copy';
+  const title = document.createElement('strong');
+  title.textContent = track.title;
+  const artist = document.createElement('small');
+  artist.textContent = track.artist || 'Открыть поиск Apple Music';
+  const action = document.createElement('span');
+  action.className = 'apple-song-action';
+  action.textContent = 'Apple Music ↗';
+  copy.append(title, artist);
+  link.append(number, copy, action);
+  appleTrackList.append(link);
+});
 
 function showToast(message) {
   const toast = $('#toast');
@@ -139,11 +188,6 @@ $('#shuffle-control').addEventListener('click', () => {
   const next = Math.floor(Math.random() * tracks.length);
   selectTrack(next === currentTrack ? next + 1 : next);
   showToast('Случайный трек');
-});
-$('#shuffle').addEventListener('click', () => {
-  const next = Math.floor(Math.random() * tracks.length);
-  selectTrack(next === currentTrack ? next + 1 : next);
-  showToast('Подборка перемешана');
 });
 $('#progress').addEventListener('input', (event) => {
   elapsed = Number(event.target.value) / 100 * duration;
