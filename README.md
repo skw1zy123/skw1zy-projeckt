@@ -8,7 +8,7 @@ python3 -m http.server 4173
 
 Затем перейдите на `http://localhost:4173`.
 
-После включения GitHub Pages с источником `GitHub Actions` в настройках репозитория каждый push в ветку `arena/60789598-skw1zy-projeckt` запускает публикацию.
+GitHub Pages публикует корень ветки `arena/60789598-skw1zy-projeckt`; после каждого push сайт обновляется автоматически.
 
 ## Что работает
 
