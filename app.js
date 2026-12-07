@@ -37,7 +37,6 @@ const mimoseTracks = [
 
 const mimoseList = $('#mimose-track-list');
 const mimosePlayer = $('#mimose-player');
-const mimoseOpen = $('#mimose-open');
 const mimoseStatus = $('#mimose-status');
 mimoseTracks.forEach((url, index) => {
   const button = document.createElement('button');
@@ -61,7 +60,6 @@ mimoseTracks.forEach((url, index) => {
   button.addEventListener('click', () => {
     mimosePlayer.src = url;
     mimosePlayer.title = `Встроенный плеер Mimose — трек ${index + 1}`;
-    mimoseOpen.href = url;
     mimoseStatus.textContent = `Трек ${index + 1} из ${mimoseTracks.length}`;
     $$('.mimose-song-row').forEach((row) => row.setAttribute('aria-pressed', String(row === button)));
   });
