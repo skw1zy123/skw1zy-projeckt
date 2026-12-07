@@ -23,6 +23,47 @@ let progressTimer;
 let toastTimer;
 let chordIndex = 0;
 
+
+const youtubeIds = [
+  'R6JsNEKvfuU',
+  'UcBfDtZN4UI',
+  'FI9kclMapEk',
+  '05ilRJsb0QE',
+  'X7wC9-mM2TA',
+  'ipDp8Ishe3s',
+  'mFzuYJmLYJg',
+];
+const youtubeList = $('#youtube-track-list');
+const youtubePlayer = $('#youtube-player');
+const youtubeStatus = $('#youtube-status');
+youtubeIds.forEach((videoId, index) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'youtube-track-row';
+  button.setAttribute('aria-pressed', String(index === 0));
+  const number = document.createElement('span');
+  number.className = 'apple-song-number';
+  number.textContent = String(index + 1).padStart(2, '0');
+  const copy = document.createElement('span');
+  copy.className = 'apple-song-copy';
+  const title = document.createElement('strong');
+  title.textContent = `Видео ${index + 1}`;
+  const source = document.createElement('small');
+  source.textContent = 'YouTube · ссылка от тебя';
+  const action = document.createElement('span');
+  action.className = 'apple-song-action';
+  action.textContent = '▶ Слушать здесь';
+  copy.append(title, source);
+  button.append(number, copy, action);
+  button.addEventListener('click', () => {
+    youtubePlayer.src = `https://www.youtube-nocookie.com/embed/${videoId}?rel=0&playsinline=1`;
+    youtubePlayer.title = `YouTube — видео ${index + 1}`;
+    youtubeStatus.textContent = `Видео ${index + 1} из ${youtubeIds.length}`;
+    $$('.youtube-track-row').forEach((row) => row.setAttribute('aria-pressed', String(row === button)));
+  });
+  youtubeList.append(button);
+});
+
 function showToast(message) {
   const toast = $('#toast');
   toast.textContent = message;

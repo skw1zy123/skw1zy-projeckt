@@ -81,9 +81,14 @@
         </section>
 
         <section class="tracks-section" id="tracks">
-          <div class="track-heading"><div><p class="eyebrow section-eyebrow">ТВОЙ СПИСОК</p><h2>Слушай прямо здесь</h2></div></div>
-          <div class="tracks-empty-state">Треки Mimose отключены. Пришли названия песен или публичную ссылку на плейлист Apple Music — добавлю доступные официальные встроенные плееры.</div>
-          <p class="demo-note"><span>i</span> Нижний плеер Mellow — только синтезированное демо, не оригинальные песни.</p>
+          <div class="track-heading"><div><p class="eyebrow section-eyebrow">ТВОЙ СПИСОК</p><h2>Слушай прямо здесь</h2></div><span class="text-link">YouTube · встроенный плеер</span></div>
+          <div class="youtube-player-card">
+            <iframe id="youtube-player" title="YouTube — видео 1" src="https://www.youtube-nocookie.com/embed/R6JsNEKvfuU?rel=0&amp;playsinline=1" loading="lazy" sandbox="allow-scripts allow-same-origin allow-presentation" allow="autoplay; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <div class="youtube-player-footer"><span id="youtube-status" aria-live="polite">Видео 1 из 7</span><span>Воспроизведение внутри сайта</span></div>
+          </div>
+          <div class="apple-list-heading"><span>ТВОИ ВИДЕО</span><span>выбери, что включить</span></div>
+          <div class="youtube-track-list" id="youtube-track-list"></div>
+          <p class="demo-note"><span>i</span> Видео воспроизводятся во встроенном плеере YouTube. Некоторые ролики могут не разрешать встраивание. Нижний плеер Mellow — отдельное синтезированное демо.</p>
         </section>
         <footer class="page-footer"><span>© mellow radio, 2026</span><span>Собрано вручную, с хорошим чувством</span><span>АМСТЕРДАМ · <time id="local-time">—:—</time></span></footer>
       </main>
