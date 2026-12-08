@@ -57,7 +57,7 @@ youtubeTracks.forEach((track, index) => {
   copy.append(title, artist);
   button.append(number, copy, action);
   button.addEventListener('click', () => {
-    youtubePlayer.src = `https://www.youtube-nocookie.com/embed/${track.id}?rel=0&playsinline=1`;
+    youtubePlayer.src = `https://www.youtube-nocookie.com/embed/${track.id}?rel=0&playsinline=1&autoplay=1`;
     youtubePlayer.title = `YouTube — ${trackLabel(track)}`;
     youtubeStatus.textContent = `${index + 1} из ${youtubeTracks.length} · ${trackLabel(track)}`;
     $$('.youtube-track-row').forEach((row) => row.setAttribute('aria-pressed', String(row === button)));
