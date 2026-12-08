@@ -83,15 +83,23 @@ function renderYoutubeTracks() {
     favoriteButton.type = 'button';
     favoriteButton.className = 'youtube-favorite';
     const isFavorite = favoriteTracks.has(track.id);
-    favoriteButton.textContent = isFavorite ? '♥' : '♡';
+    const favoriteIcon = document.createElement('span');
+    favoriteIcon.className = 'youtube-favorite-icon';
+    favoriteIcon.setAttribute('aria-hidden', 'true');
+    favoriteIcon.textContent = isFavorite ? '♥' : '♡';
+    const favoriteLabel = document.createElement('span');
+    favoriteLabel.className = 'youtube-favorite-label';
+    favoriteLabel.textContent = isFavorite ? 'В избранном' : 'В избранное';
+    favoriteButton.append(favoriteIcon, favoriteLabel);
     favoriteButton.setAttribute('aria-pressed', String(isFavorite));
     favoriteButton.setAttribute('aria-label', `${isFavorite ? 'Убрать из' : 'Добавить в'} избранное: ${trackLabel(track)}`);
-    favoriteButton.title = isFavorite ? 'Убрать из избранного' : 'В избранное';
     favoriteButton.addEventListener('click', () => {
-      if (favoriteTracks.has(track.id)) favoriteTracks.delete(track.id);
-      else favoriteTracks.add(track.id);
+      const willBeFavorite = !favoriteTracks.has(track.id);
+      if (willBeFavorite) favoriteTracks.add(track.id);
+      else favoriteTracks.delete(track.id);
       try { localStorage.setItem('mellow-favorite-videos', JSON.stringify([...favoriteTracks])); } catch (_) {}
       renderYoutubeTracks();
+      showToast(willBeFavorite ? `«${trackLabel(track)}» добавлен в избранное` : `«${trackLabel(track)}» убран из избранного`);
     });
     row.append(playButton, favoriteButton);
     youtubeList.append(row);

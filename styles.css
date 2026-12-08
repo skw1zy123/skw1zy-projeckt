@@ -136,3 +136,7 @@
 :root[data-theme="dark"] .brightness-panel output,:root[data-theme="dark"] .brightness-scale button{color:#c9df82}
 :root[data-theme="dark"] .brightness-scale{color:#a7afa0}
 @media(max-width:720px){.brightness-panel{right:-46px;top:42px;width:220px}.brightness-toggle{font-size:17px}}
+.youtube-favorite{width:auto;min-width:104px;display:flex;align-items:center;justify-content:center;gap:5px;padding:0 8px;font-size:9px;white-space:nowrap}
+.youtube-favorite-icon{font-size:17px;line-height:1}
+.youtube-favorite-label{font-size:9px}
+@media(max-width:420px){.youtube-favorite{min-width:34px;width:36px;padding:0}.youtube-favorite-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}}
