@@ -10,9 +10,14 @@
 .youtube-player-card iframe{display:block;width:100%;aspect-ratio:16/9;min-height:220px;max-height:480px;border:0;border-radius:6px;background:#1f211f}
 .youtube-player-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 2px 0;color:#777a70;font-size:9px}
 .youtube-track-list{border-top:1px solid #e8e7df}
-.youtube-track-row{width:100%;min-height:53px;display:flex;align-items:center;gap:13px;padding:7px;border:0;border-bottom:1px solid #e8e7df;background:transparent;text-align:left;cursor:pointer;font-family:inherit;transition:background .18s}
-.youtube-track-row:hover,.youtube-track-row[aria-pressed="true"]{background:#efeee7}
-.youtube-track-row[aria-pressed="true"] .apple-song-action{color:#52682a}
+.youtube-track-row{min-height:53px;display:flex;align-items:stretch;border-bottom:1px solid #e8e7df;transition:background .18s}
+.youtube-track-row:hover,.youtube-track-row.is-current{background:#efeee7}
+.youtube-track-select{min-width:0;flex:1;display:flex;align-items:center;gap:13px;padding:7px;border:0;background:transparent;text-align:left;cursor:pointer;font-family:inherit}
+.youtube-track-select .apple-song-action{color:#77883d;font-size:9px;white-space:nowrap}
+.youtube-track-select:hover .apple-song-action{text-decoration:underline}
+.youtube-favorite{width:42px;flex:none;border:0;background:transparent;color:#9b6a6a;font-size:18px;cursor:pointer}
+.youtube-favorite[aria-pressed="true"]{color:#b64b50}
+.youtube-favorite:hover{transform:scale(1.12)}
 @media(max-width:720px){.youtube-player-card{padding:8px}.youtube-player-card iframe{min-height:190px}.youtube-player-footer{font-size:8px}}
 
 /* Theme switch */
@@ -53,10 +58,11 @@
 :root[data-theme="dark"] .youtube-player-footer{color:#b6bdaf}
 :root[data-theme="dark"] .youtube-track-list{border-color:#3a4238}
 :root[data-theme="dark"] .youtube-track-row{border-color:#3a4238;color:#e8ebe2}
-:root[data-theme="dark"] .youtube-track-row:hover,:root[data-theme="dark"] .youtube-track-row[aria-pressed="true"]{background:#2d352c}
-:root[data-theme="dark"] .youtube-track-row small{color:#a7afa0}
-:root[data-theme="dark"] .youtube-track-row .apple-song-number{color:#a7afa0}
-:root[data-theme="dark"] .youtube-track-row .apple-song-action{color:#c4db7a}
+:root[data-theme="dark"] .youtube-track-row:hover,:root[data-theme="dark"] .youtube-track-row.is-current{background:#2d352c}
+:root[data-theme="dark"] .youtube-track-row small,:root[data-theme="dark"] .youtube-track-row .apple-song-number{color:#a7afa0}
+:root[data-theme="dark"] .youtube-track-select .apple-song-action{color:#c4db7a}
+:root[data-theme="dark"] .youtube-favorite{color:#d18484}
+:root[data-theme="dark"] .youtube-favorite[aria-pressed="true"]{color:#ff8d92}
 :root[data-theme="dark"] .demo-note{color:#aab1a3}
 :root[data-theme="dark"] .demo-note span{border-color:#66705f}
 :root[data-theme="dark"] .page-footer{color:#a0a69a}

@@ -37,33 +37,67 @@ const youtubeList = $('#youtube-track-list');
 const youtubePlayer = $('#youtube-player');
 const youtubeStatus = $('#youtube-status');
 const trackLabel = (track) => track.artist ? `${track.title} — ${track.artist}` : track.title;
-youtubeTracks.forEach((track, index) => {
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className = 'youtube-track-row';
-  button.setAttribute('aria-pressed', String(index === 0));
-  const number = document.createElement('span');
-  number.className = 'apple-song-number';
-  number.textContent = String(index + 1).padStart(2, '0');
-  const copy = document.createElement('span');
-  copy.className = 'apple-song-copy';
-  const title = document.createElement('strong');
-  title.textContent = track.title;
-  const artist = document.createElement('small');
-  artist.textContent = track.artist || 'YouTube';
-  const action = document.createElement('span');
-  action.className = 'apple-song-action';
-  action.textContent = '▶ Слушать здесь';
-  copy.append(title, artist);
-  button.append(number, copy, action);
-  button.addEventListener('click', () => {
-    youtubePlayer.src = `https://www.youtube-nocookie.com/embed/${track.id}?rel=0&playsinline=1&autoplay=1`;
-    youtubePlayer.title = `YouTube — ${trackLabel(track)}`;
-    youtubeStatus.textContent = `${index + 1} из ${youtubeTracks.length} · ${trackLabel(track)}`;
-    $$('.youtube-track-row').forEach((row) => row.setAttribute('aria-pressed', String(row === button)));
+const favoriteTracks = new Set();
+try {
+  const savedFavorites = JSON.parse(localStorage.getItem('mellow-favorite-videos') || '[]');
+  if (Array.isArray(savedFavorites)) savedFavorites.forEach((id) => {
+    if (youtubeTracks.some((track) => track.id === id)) favoriteTracks.add(id);
   });
-  youtubeList.append(button);
-});
+} catch (_) {}
+let currentVideoId = youtubeTracks[0].id;
+
+function renderYoutubeTracks() {
+  const orderedTracks = [...youtubeTracks].sort((a, b) => Number(favoriteTracks.has(b.id)) - Number(favoriteTracks.has(a.id)));
+  youtubeList.replaceChildren();
+  orderedTracks.forEach((track, index) => {
+    const row = document.createElement('div');
+    row.className = 'youtube-track-row';
+    row.classList.toggle('is-current', track.id === currentVideoId);
+    const playButton = document.createElement('button');
+    playButton.type = 'button';
+    playButton.className = 'youtube-track-select';
+    playButton.setAttribute('aria-label', `Слушать ${trackLabel(track)} на сайте`);
+    const number = document.createElement('span');
+    number.className = 'apple-song-number';
+    number.textContent = String(index + 1).padStart(2, '0');
+    const copy = document.createElement('span');
+    copy.className = 'apple-song-copy';
+    const title = document.createElement('strong');
+    title.textContent = track.title;
+    const artist = document.createElement('small');
+    artist.textContent = track.artist || 'YouTube';
+    const action = document.createElement('span');
+    action.className = 'apple-song-action';
+    action.textContent = '▶ Слушать здесь';
+    copy.append(title, artist);
+    playButton.append(number, copy, action);
+    playButton.addEventListener('click', () => {
+      currentVideoId = track.id;
+      youtubePlayer.src = `https://www.youtube-nocookie.com/embed/${track.id}?rel=0&playsinline=1&autoplay=1`;
+      youtubePlayer.title = `YouTube — ${trackLabel(track)}`;
+      youtubeStatus.textContent = `${youtubeTracks.findIndex((item) => item.id === track.id) + 1} из ${youtubeTracks.length} · ${trackLabel(track)}`;
+      $$('.youtube-track-row').forEach((item) => item.classList.toggle('is-current', item === row));
+    });
+
+    const favoriteButton = document.createElement('button');
+    favoriteButton.type = 'button';
+    favoriteButton.className = 'youtube-favorite';
+    const isFavorite = favoriteTracks.has(track.id);
+    favoriteButton.textContent = isFavorite ? '♥' : '♡';
+    favoriteButton.setAttribute('aria-pressed', String(isFavorite));
+    favoriteButton.setAttribute('aria-label', `${isFavorite ? 'Убрать из' : 'Добавить в'} избранное: ${trackLabel(track)}`);
+    favoriteButton.title = isFavorite ? 'Убрать из избранного' : 'В избранное';
+    favoriteButton.addEventListener('click', () => {
+      if (favoriteTracks.has(track.id)) favoriteTracks.delete(track.id);
+      else favoriteTracks.add(track.id);
+      try { localStorage.setItem('mellow-favorite-videos', JSON.stringify([...favoriteTracks])); } catch (_) {}
+      renderYoutubeTracks();
+    });
+    row.append(playButton, favoriteButton);
+    youtubeList.append(row);
+  });
+}
+renderYoutubeTracks();
 
 function showToast(message) {
   const toast = $('#toast');
