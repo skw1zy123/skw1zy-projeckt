@@ -22,6 +22,27 @@ let chordTimer;
 let progressTimer;
 let toastTimer;
 let chordIndex = 0;
+let language = 'ru';
+try {
+  const storedLanguage = localStorage.getItem('mellow-language');
+  if (storedLanguage === 'en' || storedLanguage === 'ru') language = storedLanguage;
+} catch (_) {}
+const tr = (ru, en) => language === 'en' ? en : ru;
+function setDirectText(selector, values) {
+  const list = Array.isArray(values) ? values : [values];
+  $$(selector).forEach((element, index) => {
+    const value = list[Math.min(index, list.length - 1)];
+    const textNodes = [...element.childNodes].filter((node) => node.nodeType === Node.TEXT_NODE);
+    if (textNodes.length) {
+      textNodes[0].nodeValue = value;
+      textNodes.slice(1).forEach((node) => { node.nodeValue = ''; });
+    }
+  });
+}
+function setTextContent(selector, values) {
+  const list = Array.isArray(values) ? values : [values];
+  $$(selector).forEach((element, index) => { element.textContent = list[Math.min(index, list.length - 1)]; });
+}
 
 
 const youtubeTracks = [
@@ -63,7 +84,7 @@ function renderYoutubeTracks() {
     const playButton = document.createElement('button');
     playButton.type = 'button';
     playButton.className = 'youtube-track-select';
-    playButton.setAttribute('aria-label', `Слушать ${trackLabel(track)} на сайте`);
+    playButton.setAttribute('aria-label', tr(`Слушать ${trackLabel(track)} на сайте`, `Play ${trackLabel(track)} on this site`));
     const number = document.createElement('span');
     number.className = 'apple-song-number';
     number.textContent = String(index + 1).padStart(2, '0');
@@ -82,10 +103,10 @@ function renderYoutubeTracks() {
     const listenButton = document.createElement('button');
     listenButton.type = 'button';
     listenButton.className = 'youtube-listen-button';
-    listenButton.setAttribute('aria-label', `Слушать ${trackLabel(track)} здесь`);
+    listenButton.setAttribute('aria-label', tr(`Слушать ${trackLabel(track)} здесь`, `Listen to ${trackLabel(track)} here`));
     const listenLabel = document.createElement('span');
     listenLabel.className = 'apple-song-action';
-    listenLabel.textContent = '▶ Слушать здесь';
+    listenLabel.textContent = tr('▶ Слушать здесь', '▶ Listen here');
     listenButton.append(listenLabel);
     listenButton.addEventListener('click', () => playYoutubeTrack(track, row));
 
@@ -99,17 +120,17 @@ function renderYoutubeTracks() {
     favoriteIcon.textContent = isFavorite ? '♥' : '♡';
     const favoriteLabel = document.createElement('span');
     favoriteLabel.className = 'youtube-favorite-label';
-    favoriteLabel.textContent = isFavorite ? 'В избранном' : 'В избранное';
+    favoriteLabel.textContent = isFavorite ? tr('В избранном', 'In favorites') : tr('В избранное', 'Add to favorites');
     favoriteButton.append(favoriteIcon, favoriteLabel);
     favoriteButton.setAttribute('aria-pressed', String(isFavorite));
-    favoriteButton.setAttribute('aria-label', `${isFavorite ? 'Убрать из' : 'Добавить в'} избранное: ${trackLabel(track)}`);
+    favoriteButton.setAttribute('aria-label', tr(`${isFavorite ? 'Убрать из' : 'Добавить в'} избранное: ${trackLabel(track)}`, `${isFavorite ? 'Remove from' : 'Add to'} favorites: ${trackLabel(track)}`));
     favoriteButton.addEventListener('click', () => {
       const willBeFavorite = !favoriteTracks.has(track.id);
       if (willBeFavorite) favoriteTracks.add(track.id);
       else favoriteTracks.delete(track.id);
       try { localStorage.setItem('mellow-favorite-videos', JSON.stringify([...favoriteTracks])); } catch (_) {}
       renderYoutubeTracks();
-      showToast(willBeFavorite ? `«${trackLabel(track)}» добавлен в избранное` : `«${trackLabel(track)}» убран из избранного`);
+      showToast(willBeFavorite ? tr(`«${trackLabel(track)}» добавлен в избранное`, `“${trackLabel(track)}” added to favorites`) : tr(`«${trackLabel(track)}» убран из избранного`, `“${trackLabel(track)}” removed from favorites`));
     });
     rowActions.append(listenButton, favoriteButton);
     row.append(playButton, rowActions);
@@ -133,11 +154,11 @@ function setTheme(theme, notify = false) {
   const dark = activeTheme === 'dark';
   document.documentElement.dataset.theme = activeTheme;
   themeToggle.setAttribute('aria-pressed', String(dark));
-  themeToggle.setAttribute('aria-label', `Переключить тему; сейчас ${dark ? 'тёмная' : 'светлая'}`);
-  themeToggle.title = `Включить ${dark ? 'светлую' : 'тёмную'} тему`;
+  themeToggle.setAttribute('aria-label', tr(`Переключить тему; сейчас ${dark ? 'тёмная' : 'светлая'}`, `Toggle theme; currently ${dark ? 'dark' : 'light'}`));
+  themeToggle.title = tr(`Включить ${dark ? 'светлую' : 'тёмную'} тему`, `Switch to ${dark ? 'light' : 'dark'} theme`);
   $('#theme-icon').textContent = dark ? '☾' : '☼';
   try { localStorage.setItem('mellow-theme', activeTheme); } catch (_) {}
-  if (notify) showToast(`Включена ${dark ? 'тёмная' : 'светлая'} тема`);
+  if (notify) showToast(tr(`Включена ${dark ? 'тёмная' : 'светлая'} тема`, `${dark ? 'Dark' : 'Light'} theme enabled`));
 }
 setTheme(activeTheme);
 themeToggle.addEventListener('click', () => setTheme(activeTheme === 'dark' ? 'light' : 'dark', true));
@@ -188,6 +209,149 @@ const chatHistory = [];
 let chatBusy = false;
 if (!chatEndpoint) $('#ai-chat-footnote').textContent = 'Чат подготовлен; для ответов ИИ ещё нужен Worker и ключ Gemini. Не отправляй личные данные.';
 
+
+const languageSelect = $('#language-select');
+function applyLanguage() {
+  const en = language === 'en';
+  const directText = en ? {
+    '.side-label': ['YOUR MUSIC', 'YOUR PLAYLISTS'],
+    '.nav-link': ['Overview', 'Collections', 'Tracks'],
+    '.playlist-link': ['Slow morning', 'In focus', 'On the way home'],
+    '.profile-copy span': 'Quiet listener',
+    '.side-note': 'YOUR PERSONAL RADIO',
+    '.crumb-current': 'Your music',
+    '.intro-row .eyebrow': 'TUNE YOUR SOUND TO YOU',
+    '.featured-playlist .hero-kicker': 'WEEKLY PLAYLIST',
+    '.hero-play': 'Listen to playlist',
+    '.daily-topline': 'EDITOR’S PICK',
+    '.daily-label': 'TODAY’S PICK',
+    '.daily-info h2': 'Clear your mind',
+    '.daily-subtitle': 'Soft focus, clear head',
+    '.collections-section .section-eyebrow': 'MADE WITH CARE',
+    '.collections-section .text-link': 'All playlists ',
+    '.mood-tab': ['All moods', 'Calm', 'Energy', 'Focus'],
+    '.card-copy h3': ['Slow morning', 'City pulse', 'Room to think', 'After the rain'],
+    '.card-copy p': ['Warm indie folk · 36 min', 'Electronic on the go · 42 min', 'Wordless ambient · 55 min', 'Jazz and quiet soul · 31 min'],
+    '.tracks-section .section-eyebrow': 'YOUR LIST',
+    '.empty-state': 'Nothing found. Try another mood.',
+    '.tracks-section .demo-note': 'YouTube embeds play here; some videos may restrict embedding. The Mellow player below is a separate synthesized demo.',
+    '.track-heading h2': 'Listen right here',
+    '.track-heading > span': 'YouTube · embedded player',
+    '.apple-list-heading span': ['YOUR VIDEOS', '♥ Favorites appear first'],
+    '.youtube-player-footer span:last-child': 'Playback stays on this site',
+    '.page-footer span': ['© mellow radio, 2026', 'Made by hand, with good taste', 'AMSTERDAM · '],
+    '.player-track-copy strong': 'Demo preview',
+    '.player-track-copy span': 'Synthesized sound',
+    '.ai-chat-kicker': 'MELLOW · AI',
+    '#ai-chat-title': 'Music assistant',
+    '#ai-chat-close': '×',
+    '#ai-chat-suggestions button': ['I want something calm', 'What should I play tonight?'],
+    '#ai-chat-footnote': chatEndpoint ? 'AI can make mistakes. Don’t share personal information.' : 'Chat is ready; connect the Worker and Gemini key to get AI replies. Don’t share personal information.',
+    '.ai-chat-launch > span:last-child': 'Ask AI',
+    '#brightness-panel > label': 'Interface brightness ',
+    '#brightness-help span': ['Dimmer', 'Brighter'],
+    '#brightness-reset': 'Reset',
+  } : {
+    '.side-label': ['ТВОЯ МУЗЫКА', 'ТВОИ ПЛЕЙЛИСТЫ'],
+    '.nav-link': ['Обзор', 'Подборки', 'Треки'],
+    '.playlist-link': ['Медленное утро', 'В фокусе', 'По дороге домой'],
+    '.profile-copy span': 'Тихий меломан',
+    '.side-note': 'ТВОЙ ЛИЧНЫЙ РАДИОЭФИР',
+    '.crumb-current': 'Твоя музыка',
+    '.intro-row .eyebrow': 'НАСТРОЙ ЗВУК ПОД СЕБЯ',
+    '.featured-playlist .hero-kicker': 'ПОДБОРКА НЕДЕЛИ',
+    '.hero-play': 'Слушать подборку',
+    '.daily-topline': 'ВЫБОР РЕДАКЦИИ',
+    '.daily-label': 'СЕГОДНЯШНИЙ ВЫБОР',
+    '.daily-info h2': 'Собраться с мыслями',
+    '.daily-subtitle': 'Мягкий фокус, ясная голова',
+    '.collections-section .section-eyebrow': 'СОБРАНО С ЛЮБОВЬЮ',
+    '.collections-section .text-link': 'Все подборки ',
+    '.mood-tab': ['Все настроения', 'Спокойно', 'Энергия', 'Фокус'],
+    '.card-copy h3': ['Медленное утро', 'Пульс города', 'Пространство для мыслей', 'После дождя'],
+    '.card-copy p': ['Тёплый инди-фолк · 36 мин', 'Электроника на ходу · 42 мин', 'Эмбиент без слов · 55 мин', 'Джаз и тихий соул · 31 мин'],
+    '.tracks-section .section-eyebrow': 'ТВОЙ СПИСОК',
+    '.empty-state': 'Пока ничего не нашлось. Попробуй другое настроение.',
+    '.tracks-section .demo-note': 'Нажми «Слушать здесь», чтобы запустить ролик прямо на сайте — переходить на YouTube не нужно. Само видео останется в официальном плеере; сделать из ссылки YouTube отдельный аудиотрек нельзя. Нижний плеер Mellow — отдельное синтезированное демо.',
+    '.track-heading h2': 'Слушай прямо здесь',
+    '.track-heading > span': 'YouTube · встроенный плеер',
+    '.apple-list-heading span': ['ТВОИ ВИДЕО', '♥ избранное будет сверху'],
+    '.youtube-player-footer span:last-child': 'Воспроизведение остаётся на сайте',
+    '.page-footer span': ['© mellow radio, 2026', 'Собрано вручную, с хорошим чувством', 'АМСТЕРДАМ · '],
+    '.player-track-copy strong': 'Демо-превью',
+    '.player-track-copy span': 'Синтезированный звук',
+    '.ai-chat-kicker': 'MELLOW · AI',
+    '#ai-chat-title': 'Музыкальный помощник',
+    '#ai-chat-close': '×',
+    '#ai-chat-suggestions button': ['Хочу что-то спокойное', 'Что включить вечером?'],
+    '#ai-chat-footnote': chatEndpoint ? 'ИИ может ошибаться. Не отправляй личные данные.' : 'Чат подготовлен; для ответов ИИ ещё нужен Worker и ключ Gemini. Не отправляй личные данные.',
+    '.ai-chat-launch > span:last-child': 'Спросить ИИ',
+    '#brightness-panel > label': 'Яркость интерфейса ',
+    '#brightness-help span': ['Темнее', 'Светлее'],
+    '#brightness-reset': 'Сбросить',
+  };
+  Object.entries(directText).forEach(([selector, value]) => setDirectText(selector, value));
+  const kickerTextNodes = [...$('.featured-playlist .hero-kicker').childNodes].filter((node) => node.nodeType === Node.TEXT_NODE);
+  if (kickerTextNodes.length > 1) kickerTextNodes[1].nodeValue = en ? ' No. 024' : ' № 024';
+  setTextContent('.card-copy h3', directText['.card-copy h3']);
+  setTextContent('.card-copy p', directText['.card-copy p']);
+  $('#page-title').innerHTML = en ? 'Music that<br /><em>gets the moment.</em>' : 'Музыка, которая<br /><em>понимает момент.</em>';
+  $('.intro-copy').innerHTML = en ? 'Not just playlists.<br />Little worlds — <span>for your today.</span>' : 'Не просто плейлисты.<br />Маленькие миры — <span>для твоего сегодня.</span>';
+  const durationNodes = [...$('.hero-duration').childNodes].filter((node) => node.nodeType === Node.TEXT_NODE);
+  if (durationNodes.length > 1) {
+    durationNodes[0].nodeValue = en ? '12 tracks ' : '12 треков ';
+    durationNodes[1].nodeValue = en ? ' 48 min' : ' 48 мин';
+  }
+  $('.featured-playlist h2').innerHTML = en ? 'Night<br />drive' : 'Ночной<br />маршрут';
+  $('.hero-description').innerHTML = en ? 'The city has gone quiet.<br />Your thoughts haven’t.' : 'Город уже стих.<br />Твои мысли — ещё нет.';
+  $('.section-heading h2').innerHTML = en ? 'Find your <span>right now.</span>' : 'Найди своё <span>сейчас.</span>';
+  $('#search').placeholder = en ? 'Find a mood or a track' : 'Найти настроение или трек';
+  $('#search').setAttribute('aria-label', en ? 'Find a mood or a track' : 'Найти настроение или трек');
+  $('.brand').setAttribute('aria-label', en ? 'Mellow — home' : 'Mellow — на главную');
+  $('#create-list').setAttribute('aria-label', en ? 'Create playlist' : 'Создать плейлист');
+  $('#player-save').setAttribute('aria-label', en ? 'Save current demo' : 'Сохранить демо');
+  $('.skip-link').textContent = en ? 'Skip to playlists' : 'Перейти к подборкам';
+  $('.language-picker select').setAttribute('aria-label', en ? 'Language' : 'Язык');
+  $('#ai-chat-input').placeholder = en ? 'Write a message…' : 'Напиши сообщение…';
+  $('#ai-chat-close').setAttribute('aria-label', en ? 'Close chat' : 'Закрыть чат');
+  $('#ai-chat-send').setAttribute('aria-label', en ? 'Send message' : 'Отправить сообщение');
+  $('#shuffle-control').setAttribute('aria-label', en ? 'Shuffle' : 'Перемешать');
+  $('#previous').setAttribute('aria-label', en ? 'Previous track' : 'Предыдущий трек');
+  $('#play-pause').setAttribute('aria-label', en ? (playing ? 'Pause' : 'Play') : (playing ? 'Приостановить' : 'Воспроизвести'));
+  $('#next').setAttribute('aria-label', en ? 'Next track' : 'Следующий трек');
+  $('#repeat').setAttribute('aria-label', en ? (repeat ? 'Repeat on' : 'Repeat off') : (repeat ? 'Повтор включён' : 'Повтор выключен'));
+  $('#progress').setAttribute('aria-label', en ? 'Playback position' : 'Позиция воспроизведения');
+  $('#volume').setAttribute('aria-label', en ? 'Volume' : 'Громкость');
+  $('.bell-button').setAttribute('aria-label', en ? 'Notifications' : 'Уведомления');
+  $('.more-btn').setAttribute('aria-label', en ? 'Profile settings' : 'Настройки профиля');
+  $('.player').setAttribute('aria-label', en ? 'Mellow synthesized demo player' : 'Синтезированное демо Mellow');
+  $('#brightness-toggle').setAttribute('aria-label', en ? 'Adjust brightness' : 'Настроить яркость');
+  $('#brightness-toggle').title = en ? 'Adjust brightness' : 'Настроить яркость';
+  $('#theme-toggle').setAttribute('aria-label', en ? `Toggle theme; currently ${activeTheme}` : `Переключить тему; сейчас ${activeTheme === 'dark' ? 'тёмная' : 'светлая'}`);
+  $('#theme-toggle').title = en ? `Switch to ${activeTheme === 'dark' ? 'light' : 'dark'} theme` : `Включить ${activeTheme === 'dark' ? 'светлую' : 'тёмную'} тему`;
+  $('#theme-icon').textContent = activeTheme === 'dark' ? '☾' : '☼';
+  $('#local-date').textContent = new Intl.DateTimeFormat(en ? 'en-GB' : 'ru-RU', { timeZone: 'Europe/Amsterdam', weekday: 'long', day: 'numeric', month: 'long' }).format(new Date()).replace(/^./, (letter) => letter.toLocaleUpperCase(en ? 'en-GB' : 'ru-RU'));
+  document.documentElement.lang = language;
+  document.title = en ? 'Mellow — music for your mood' : 'Mellow — музыка под настроение';
+  $('meta[name="description"]').content = en ? 'Mellow — curated music for every mood. Find your sound today.' : 'Mellow — музыкальные подборки для любого настроения. Находи свой звук сегодня.';
+  languageSelect.value = language;
+  $('#youtube-status').textContent = `${youtubeTracks.findIndex((track) => track.id === currentVideoId) + 1} ${en ? 'of' : 'из'} ${youtubeTracks.length} · ${trackLabel(youtubeTracks.find((track) => track.id === currentVideoId))}`;
+  $('#youtube-player').title = `${en ? 'YouTube player' : 'Плеер YouTube'} — ${trackLabel(youtubeTracks.find((track) => track.id === currentVideoId))}`;
+  $('[data-play-feature]').setAttribute('aria-label', en ? 'Listen to Night drive playlist' : 'Слушать подборку Ночной маршрут');
+  $('[data-play-daily]').setAttribute('aria-label', en ? 'Listen to Clear your mind' : 'Слушать Собраться с мыслями');
+  $$('[data-open-track]').forEach((button, index) => button.setAttribute('aria-label', `${en ? 'Listen to playlist' : 'Слушать подборку'} ${directText['.card-copy h3'][index]}`));
+  renderYoutubeTracks();
+  if (chatHistory.length === 0) setTextContent('#ai-chat-messages .assistant-message:first-child', en ? 'Hi! I can help find music for your mood and choose what to play.' : 'Привет! Подберу музыку под настроение и помогу выбрать, что включить.');
+  setTheme(activeTheme);
+}
+languageSelect.addEventListener('change', () => {
+  language = languageSelect.value === 'en' ? 'en' : 'ru';
+  try { localStorage.setItem('mellow-language', language); } catch (_) {}
+  applyLanguage();
+  showToast(language === 'en' ? 'Language changed to English' : 'Язык изменён на русский');
+});
+applyLanguage();
+
 function setChatOpen(open) {
   chatPanel.hidden = !open;
   chatToggle.setAttribute('aria-expanded', String(open));
@@ -208,7 +372,7 @@ async function sendChatMessage(value) {
   chatInput.value = '';
   addChatMessage('user', text);
   if (!chatEndpoint) {
-    addChatMessage('assistant', 'Чат пока не подключён к серверу ИИ. Нужны URL Cloudflare Worker и секретный ключ Gemini в настройках Cloudflare.');
+    addChatMessage('assistant', tr('Чат пока не подключён к серверу ИИ. Нужны URL Cloudflare Worker и секретный ключ Gemini в настройках Cloudflare.', 'The chat is not connected to the AI server yet. A Cloudflare Worker URL and Gemini key are required.'));
     return;
   }
 
@@ -217,13 +381,13 @@ async function sendChatMessage(value) {
   chatInput.disabled = true;
   chatSend.disabled = true;
   chatSuggestions.hidden = true;
-  const loadingMessage = addChatMessage('assistant', 'Подбираю ответ…');
+  const loadingMessage = addChatMessage('assistant', tr('Подбираю ответ…', 'Thinking…'));
   chatMessages.setAttribute('aria-busy', 'true');
   try {
     const response = await fetch(chatEndpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ messages: nextHistory.slice(-12) }),
+      body: JSON.stringify({ messages: nextHistory.slice(-12), language }),
     });
     const data = await response.json().catch(() => ({}));
     if (!response.ok || typeof data.reply !== 'string') throw new Error(data.error || 'Не удалось получить ответ.');
@@ -231,7 +395,7 @@ async function sendChatMessage(value) {
     chatHistory.push({ role: 'user', content: text }, { role: 'assistant', content: data.reply });
     if (chatHistory.length > 20) chatHistory.splice(0, chatHistory.length - 20);
   } catch (_) {
-    loadingMessage.textContent = 'Не получилось связаться с ИИ. Проверь подключение и попробуй ещё раз.';
+    loadingMessage.textContent = tr('Не получилось связаться с ИИ. Проверь подключение и попробуй ещё раз.', 'Could not reach the AI. Check your connection and try again.');
   } finally {
     chatBusy = false;
     chatInput.disabled = false;
@@ -259,7 +423,7 @@ function getAudio() {
   if (!audioContext) {
     const Context = window.AudioContext || window.webkitAudioContext;
     if (!Context) {
-      showToast('Браузер не поддерживает аудио-превью');
+      showToast(tr('Браузер не поддерживает аудио-превью', 'This browser does not support the audio demo'));
       return false;
     }
     audioContext = new Context();
@@ -294,8 +458,8 @@ function playChord() {
 
 function renderPlayer() {
   const track = tracks[currentTrack];
-  $('#player-title').textContent = track.title;
-  $('#player-artist').textContent = track.artist;
+  $('#player-title').textContent = tr(track.title, 'Demo preview');
+  $('#player-artist').textContent = tr(track.artist, 'Synthesized sound');
   const cover = $('#player-cover');
   cover.className = `player-cover ${track.palette}`;
   cover.textContent = track.glyph;
@@ -304,7 +468,7 @@ function renderPlayer() {
   $('#progress').value = Math.round(elapsed / duration * 100);
   $('#progress').style.setProperty('--fill', `${elapsed / duration * 100}%`);
   $('#play-symbol').textContent = playing ? 'Ⅱ' : '▶';
-  $('#play-pause').setAttribute('aria-label', playing ? 'Приостановить' : 'Воспроизвести');
+  $('#play-pause').setAttribute('aria-label', tr(playing ? 'Приостановить' : 'Воспроизвести', playing ? 'Pause' : 'Play'));
   $$('.track-row').forEach((row, index) => {
     const isCurrent = index === currentTrack;
     row.classList.toggle('playing', isCurrent && playing);
@@ -356,13 +520,13 @@ $('#previous').addEventListener('click', () => selectTrack(currentTrack - 1));
 $('#repeat').addEventListener('click', (event) => {
   repeat = !repeat;
   event.currentTarget.setAttribute('aria-pressed', String(repeat));
-  event.currentTarget.setAttribute('aria-label', repeat ? 'Повтор включён' : 'Повтор выключен');
-  showToast(repeat ? 'Повтор включён' : 'Повтор выключен');
+  event.currentTarget.setAttribute('aria-label', tr(repeat ? 'Повтор включён' : 'Повтор выключен', repeat ? 'Repeat on' : 'Repeat off'));
+  showToast(tr(repeat ? 'Повтор включён' : 'Повтор выключен', repeat ? 'Repeat on' : 'Repeat off'));
 });
 $('#shuffle-control').addEventListener('click', () => {
   const next = Math.floor(Math.random() * tracks.length);
   selectTrack(next === currentTrack ? next + 1 : next);
-  showToast('Случайный трек');
+  showToast(tr('Случайный трек', 'Random track'));
 });
 $('#progress').addEventListener('input', (event) => {
   elapsed = Number(event.target.value) / 100 * duration;
@@ -389,13 +553,13 @@ $$('.save-button').forEach((button) => button.addEventListener('click', (event) 
   button.setAttribute('aria-pressed', String(saved));
   button.textContent = saved ? '♥' : '♡';
   const name = $('.card-title-row h3', button.closest('.card-copy')).textContent;
-  showToast(saved ? `«${name}» добавлено в твою музыку` : `«${name}» удалено из сохранённого`);
+  showToast(saved ? tr(`«${name}» добавлено в твою музыку`, `“${name}” added to your music`) : tr(`«${name}» удалено из сохранённого`, `“${name}” removed from saved`));
 }));
 $('#player-save').addEventListener('click', (event) => {
   const saved = event.currentTarget.getAttribute('aria-pressed') !== 'true';
   event.currentTarget.setAttribute('aria-pressed', String(saved));
   event.currentTarget.textContent = saved ? '♥' : '♡';
-  showToast(saved ? 'Трек добавлен в сохранённое' : 'Трек удалён из сохранённого');
+  showToast(saved ? tr('Демо добавлено в сохранённое', 'Demo added to saved') : tr('Демо удалено из сохранённого', 'Demo removed from saved'));
 });
 
 let activeFilter = 'all';
@@ -440,15 +604,16 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-$('#create-list').addEventListener('click', () => showToast('Создание плейлиста скоро появится'));
+$('#create-list').addEventListener('click', () => showToast(tr('Создание плейлиста скоро появится', 'Playlist creation is coming soon')));
 $$('.playlist-link').forEach((button) => button.addEventListener('click', () => {
   const title = button.dataset.mood;
   const index = title === 'В фокусе' ? 2 : title === 'По дороге домой' ? 1 : 0;
   selectTrack(index);
-  showToast(`Включаем «${title}»`);
+  const englishTitle = title === 'В фокусе' ? 'In focus' : title === 'По дороге домой' ? 'On the way home' : 'Slow morning';
+  showToast(tr(`Включаем «${title}»`, `Playing “${englishTitle}”`));
 }));
-$('.bell-button').addEventListener('click', () => showToast('Ты ничего не пропустил — пока тихо'));
-$('.more-btn').addEventListener('click', () => showToast('Настройки профиля скоро появятся'));
+$('.bell-button').addEventListener('click', () => showToast(tr('Ты ничего не пропустил — пока тихо', 'You haven’t missed anything — all quiet')));
+$('.more-btn').addEventListener('click', () => showToast(tr('Настройки профиля скоро появятся', 'Profile settings are coming soon')));
 $$('.nav-link').forEach((link) => link.addEventListener('click', () => {
   $$('.nav-link').forEach((item) => item.classList.toggle('active', item === link));
 }));

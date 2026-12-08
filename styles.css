@@ -145,3 +145,8 @@
 :root[data-theme="dark"] .youtube-listen-button:hover{background:#3a4534}
 :root[data-theme="dark"] .youtube-listen-button .apple-song-action{color:#c4db7a}
 @media(max-width:420px){.youtube-row-actions{gap:0;padding-right:2px}.youtube-listen-button{padding:0 4px}.youtube-listen-button .apple-song-action{font-size:8px}}
+.language-picker{display:flex;align-items:center}
+.language-picker select{height:30px;min-width:48px;padding:0 5px;border:1px solid #e3e3db;border-radius:6px;background:#f8f7f3;color:#676c60;font:600 9px var(--sans);cursor:pointer}
+.language-picker select:focus-visible{outline:2px solid #83964b;outline-offset:2px}
+:root[data-theme="dark"] .language-picker select{border-color:#3c453b;background:#252b25;color:#e1e6d9}
+@media(max-width:720px){.language-picker select{min-width:42px;height:29px;padding:0 3px;font-size:8px}.top-actions{gap:4px}}
