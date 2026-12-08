@@ -344,12 +344,16 @@ function applyLanguage() {
   if (chatHistory.length === 0) setTextContent('#ai-chat-messages .assistant-message:first-child', en ? 'Hi! I can help find music for your mood and choose what to play.' : 'Привет! Подберу музыку под настроение и помогу выбрать, что включить.');
   setTheme(activeTheme);
 }
-languageSelect.addEventListener('change', () => {
-  language = languageSelect.value === 'en' ? 'en' : 'ru';
+function handleLanguageChange() {
+  const selectedLanguage = languageSelect.value === 'en' ? 'en' : 'ru';
+  if (selectedLanguage === language) return;
+  language = selectedLanguage;
   try { localStorage.setItem('mellow-language', language); } catch (_) {}
   applyLanguage();
   showToast(language === 'en' ? 'Language changed to English' : 'Язык изменён на русский');
-});
+}
+languageSelect.addEventListener('input', handleLanguageChange);
+languageSelect.addEventListener('change', handleLanguageChange);
 applyLanguage();
 
 function setChatOpen(open) {
