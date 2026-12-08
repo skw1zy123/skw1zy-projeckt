@@ -45,6 +45,14 @@
           <div class="breadcrumbs"><span id="local-date">Понедельник, 7 декабря</span><span class="crumb-sep">/</span><span class="crumb-current">Твоя музыка</span></div>
           <div class="top-actions">
             <label class="search-box"><span class="search-icon" aria-hidden="true">⌕</span><input type="search" id="search" placeholder="Найти настроение или трек" aria-label="Найти настроение или трек" /><kbd>⌘ K</kbd></label>
+            <div class="brightness-control">
+              <button class="icon-button brightness-toggle" id="brightness-toggle" type="button" aria-controls="brightness-panel" aria-expanded="false" aria-label="Настроить яркость" title="Настроить яркость"><span aria-hidden="true">◐</span></button>
+              <div class="brightness-panel" id="brightness-panel" hidden>
+                <label for="brightness-slider">Яркость интерфейса <output id="brightness-value" for="brightness-slider">100%</output></label>
+                <input id="brightness-slider" type="range" min="65" max="125" step="5" value="100" aria-describedby="brightness-help" />
+                <div class="brightness-scale" id="brightness-help"><span>Темнее</span><button id="brightness-reset" type="button">Сбросить</button><span>Светлее</span></div>
+              </div>
+            </div>
             <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Переключить тему" aria-pressed="false" title="Переключить тему"><span id="theme-icon" aria-hidden="true">☼</span></button>
             <button class="icon-button bell-button" aria-label="Уведомления"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span class="notification-dot"></span></button>
           </div>

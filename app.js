@@ -89,6 +89,39 @@ function setTheme(theme, notify = false) {
 setTheme(activeTheme);
 themeToggle.addEventListener('click', () => setTheme(activeTheme === 'dark' ? 'light' : 'dark', true));
 
+const brightnessToggle = $('#brightness-toggle');
+const brightnessPanel = $('#brightness-panel');
+const brightnessSlider = $('#brightness-slider');
+const brightnessValue = $('#brightness-value');
+function setBrightness(value) {
+  const brightness = Math.min(125, Math.max(65, Number(value) || 100));
+  brightnessSlider.value = String(brightness);
+  brightnessValue.value = `${brightness}%`;
+  brightnessValue.textContent = `${brightness}%`;
+  document.documentElement.style.setProperty('--site-brightness', String(brightness / 100));
+  try { localStorage.setItem('mellow-brightness', String(brightness)); } catch (_) {}
+}
+let savedBrightness = 100;
+try { savedBrightness = Number(localStorage.getItem('mellow-brightness')) || 100; } catch (_) {}
+setBrightness(savedBrightness);
+function setBrightnessPanel(open) {
+  brightnessPanel.hidden = !open;
+  brightnessToggle.setAttribute('aria-expanded', String(open));
+  if (open) brightnessSlider.focus();
+}
+brightnessToggle.addEventListener('click', () => setBrightnessPanel(brightnessPanel.hidden));
+brightnessSlider.addEventListener('input', (event) => setBrightness(event.currentTarget.value));
+$('#brightness-reset').addEventListener('click', () => setBrightness(100));
+document.addEventListener('click', (event) => {
+  if (!event.target.closest('.brightness-control') && !brightnessPanel.hidden) setBrightnessPanel(false);
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !brightnessPanel.hidden) {
+    setBrightnessPanel(false);
+    brightnessToggle.focus();
+  }
+});
+
 const chatPanel = $('#ai-chat-panel');
 const chatToggle = $('#ai-chat-toggle');
 const chatClose = $('#ai-chat-close');
