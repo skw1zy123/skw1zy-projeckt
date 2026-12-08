@@ -45,6 +45,13 @@ try {
   });
 } catch (_) {}
 let currentVideoId = youtubeTracks[0].id;
+function playYoutubeTrack(track, row) {
+  currentVideoId = track.id;
+  youtubePlayer.src = `https://www.youtube-nocookie.com/embed/${track.id}?rel=0&playsinline=1&autoplay=1`;
+  youtubePlayer.title = `YouTube — ${trackLabel(track)}`;
+  youtubeStatus.textContent = `${youtubeTracks.findIndex((item) => item.id === track.id) + 1} из ${youtubeTracks.length} · ${trackLabel(track)}`;
+  $$('.youtube-track-row').forEach((item) => item.classList.toggle('is-current', item === row));
+}
 
 function renderYoutubeTracks() {
   const orderedTracks = [...youtubeTracks].sort((a, b) => Number(favoriteTracks.has(b.id)) - Number(favoriteTracks.has(a.id)));
@@ -66,18 +73,21 @@ function renderYoutubeTracks() {
     title.textContent = track.title;
     const artist = document.createElement('small');
     artist.textContent = track.artist || 'YouTube';
-    const action = document.createElement('span');
-    action.className = 'apple-song-action';
-    action.textContent = '▶ Слушать здесь';
     copy.append(title, artist);
-    playButton.append(number, copy, action);
-    playButton.addEventListener('click', () => {
-      currentVideoId = track.id;
-      youtubePlayer.src = `https://www.youtube-nocookie.com/embed/${track.id}?rel=0&playsinline=1&autoplay=1`;
-      youtubePlayer.title = `YouTube — ${trackLabel(track)}`;
-      youtubeStatus.textContent = `${youtubeTracks.findIndex((item) => item.id === track.id) + 1} из ${youtubeTracks.length} · ${trackLabel(track)}`;
-      $$('.youtube-track-row').forEach((item) => item.classList.toggle('is-current', item === row));
-    });
+    playButton.append(number, copy);
+    playButton.addEventListener('click', () => playYoutubeTrack(track, row));
+
+    const rowActions = document.createElement('div');
+    rowActions.className = 'youtube-row-actions';
+    const listenButton = document.createElement('button');
+    listenButton.type = 'button';
+    listenButton.className = 'youtube-listen-button';
+    listenButton.setAttribute('aria-label', `Слушать ${trackLabel(track)} здесь`);
+    const listenLabel = document.createElement('span');
+    listenLabel.className = 'apple-song-action';
+    listenLabel.textContent = '▶ Слушать здесь';
+    listenButton.append(listenLabel);
+    listenButton.addEventListener('click', () => playYoutubeTrack(track, row));
 
     const favoriteButton = document.createElement('button');
     favoriteButton.type = 'button';
@@ -101,7 +111,8 @@ function renderYoutubeTracks() {
       renderYoutubeTracks();
       showToast(willBeFavorite ? `«${trackLabel(track)}» добавлен в избранное` : `«${trackLabel(track)}» убран из избранного`);
     });
-    row.append(playButton, favoriteButton);
+    rowActions.append(listenButton, favoriteButton);
+    row.append(playButton, rowActions);
     youtubeList.append(row);
   });
 }
