@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://skw1zy123.github.io/skw1zy-projeckt/sitemap.xml
