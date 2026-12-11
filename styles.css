@@ -132,19 +132,19 @@ body{position:relative;isolation:isolate;min-height:100vh;background:radial-grad
 .planet-gold{left:28%;width:11px;height:11px;color:#ffd38c;background:radial-gradient(circle at 34% 27%,#fff6d7 0,#ffd28c 32%,#bc6c52 78%,#523250 100%)}
 .cosmic-moon{position:absolute;top:15%;left:16%;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8d9 0,#e7d6ff 40%,#9a8bc8 74%,#514d76 100%);box-shadow:0 0 22px #c8b7ff88,0 0 65px #9482e436;animation:moon-float 8s ease-in-out infinite}
 .cosmic-moon::after{content:"";position:absolute;width:42px;height:42px;top:-8px;right:-12px;border-radius:50%;background:#11142b}
-.sidebar{background:rgba(239,238,232,.84);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.main-content{background:rgba(245,244,239,.78);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.sidebar{background:rgba(239,238,232,.68);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.main-content{background:rgba(245,244,239,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 .brand-mark.moon-mark{width:27px;height:27px;display:grid;place-items:center;transform:none;color:#9472d2}
 .moon-mark svg{display:block;width:28px;height:28px;overflow:visible;fill:currentColor}
 .moon-mark .moon-star{fill:#d2a9ff}
 :root[data-theme="dark"] body{background:radial-gradient(ellipse at 78% 25%,#25264a 0,transparent 39%),radial-gradient(ellipse at 19% 82%,#232449 0,transparent 34%),linear-gradient(135deg,#090d20 0%,#10142c 52%,#090d1c 100%)}
-:root[data-theme="dark"] .sidebar{background:rgba(29,34,30,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-:root[data-theme="dark"] .main-content{background:rgba(23,26,23,.80);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+:root[data-theme="dark"] .sidebar{background:rgba(29,34,30,.72);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+:root[data-theme="dark"] .main-content{background:rgba(23,26,23,.66);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 :root[data-theme="dark"] .brand-mark.moon-mark{color:#d7c2ff}
 @keyframes orbit-turn{from{rotate:0deg}to{rotate:360deg}}
 @keyframes star-drift{from{translate:0 0}to{translate:-5% 4%}}
 @keyframes star-twinkle{from{opacity:.42}to{opacity:.86}}
 @keyframes nebula-drift{from{transform:translate3d(-1%,1%,0) scale(1)}to{transform:translate3d(2%,-2%,0) scale(1.06)}}
 @keyframes moon-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-@media(max-width:720px){.cosmic-moon{top:10%;left:auto;right:9%;width:32px;height:32px}.cosmic-moon::after{width:31px;height:31px;top:-6px;right:-9px}.cosmic-orbit-one{right:-31%;top:17%}.cosmic-orbit-two{right:-50%;top:28%}.cosmic-orbit-three{left:-36%;bottom:14%}.main-content{background:rgba(245,244,239,.83)}}
+@media(max-width:720px){.cosmic-moon{top:10%;left:auto;right:9%;width:32px;height:32px}.cosmic-moon::after{width:31px;height:31px;top:-6px;right:-9px}.cosmic-orbit-one{right:-31%;top:17%}.cosmic-orbit-two{right:-50%;top:28%}.cosmic-orbit-three{left:-36%;bottom:14%}.main-content{background:rgba(245,244,239,.62)}}
 @media(prefers-reduced-motion:reduce){.cosmic-stars-far,.cosmic-stars-near,.cosmic-orbit,.cosmic-moon,.cosmic-nebula{animation:none!important}}
