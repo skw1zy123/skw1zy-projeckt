@@ -3,7 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f5f4ef" />
+    <meta name="theme-color" content="#11152b" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <meta name="description" content="Mellow — музыкальные подборки по настроению. Слушай треки в одном месте, сохраняй любимые и находи музыку для своего дня." />
     <meta name="robots" content="index,follow,max-image-preview:large" />
     <link rel="canonical" href="https://skw1zy123.github.io/skw1zy-projeckt/" />
@@ -31,14 +32,23 @@
     <script>
       try { if (localStorage.getItem('mellow-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (_) {}
     </script>
-    <link rel="stylesheet" href="styles.css?v=ru-en-2" />
+    <link rel="stylesheet" href="styles.css?v=cosmic-moon-1" />
   </head>
   <body>
+    <div class="cosmic-scene" aria-hidden="true">
+      <div class="cosmic-nebula"></div>
+      <div class="cosmic-stars cosmic-stars-far"></div>
+      <div class="cosmic-stars cosmic-stars-near"></div>
+      <div class="cosmic-orbit cosmic-orbit-one"><span class="cosmic-planet planet-lilac"></span></div>
+      <div class="cosmic-orbit cosmic-orbit-two"><span class="cosmic-planet planet-blue"></span></div>
+      <div class="cosmic-orbit cosmic-orbit-three"><span class="cosmic-planet planet-gold"></span></div>
+      <span class="cosmic-moon"></span>
+    </div>
     <a class="skip-link" href="#main">Перейти к подборкам</a>
     <div class="app-shell">
       <aside class="sidebar" aria-label="Главная навигация">
         <a class="brand" href="#top" aria-label="Mellow — на главную">
-          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="brand-mark moon-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M23.7 20.8A12.8 12.8 0 0 1 11.2 8.3 12.9 12.9 0 1 0 23.7 20.8Z"/><path class="moon-star" d="m24.8 5 .8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg></span>
           <span>mellow<span class="brand-dot">.</span></span>
         </a>
         <div class="side-label">ТВОЯ МУЗЫКА</div>

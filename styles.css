@@ -114,3 +114,37 @@
 :root[data-theme="dark"] .spotify-player-footer button:hover{background:#303a2d}
 .spotify-track-select[aria-pressed="true"] .apple-song-number{color:#6a803a;font-weight:700}
 :root[data-theme="dark"] .spotify-track-select[aria-pressed="true"] .apple-song-number{color:#d0e789}
+
+/* Animated starfield and orbital backdrop */
+body{position:relative;isolation:isolate;min-height:100vh;background:radial-gradient(ellipse at 78% 25%,#25264a 0,transparent 39%),radial-gradient(ellipse at 19% 82%,#232449 0,transparent 34%),linear-gradient(135deg,#090d20 0%,#10142c 52%,#090d1c 100%)}
+.cosmic-scene{position:fixed;z-index:-1;inset:0;overflow:hidden;pointer-events:none}
+.cosmic-nebula{position:absolute;inset:-18%;background:radial-gradient(ellipse at 74% 43%,#9a6ac126 0,transparent 25%),radial-gradient(ellipse at 31% 73%,#5576cb20 0,transparent 28%),radial-gradient(ellipse at 62% 88%,#e5a25b12 0,transparent 22%);filter:blur(18px);animation:nebula-drift 24s ease-in-out infinite alternate}
+.cosmic-stars{position:absolute;inset:-10%;will-change:transform,opacity}
+.cosmic-stars-far{opacity:.52;background-image:radial-gradient(1px 1px at 19px 24px,#fff 55%,transparent 100%),radial-gradient(1.5px 1.5px at 74px 91px,#d8e4ff 55%,transparent 100%),radial-gradient(1px 1px at 138px 46px,#fff3cf 55%,transparent 100%),radial-gradient(1px 1px at 112px 132px,#fff 55%,transparent 100%);background-size:170px 160px;animation:star-drift 100s linear infinite}
+.cosmic-stars-near{opacity:.66;background-image:radial-gradient(1.5px 1.5px at 32px 52px,#fff 55%,transparent 100%),radial-gradient(2px 2px at 160px 117px,#ffeab9 55%,transparent 100%),radial-gradient(1px 1px at 95px 181px,#fff 55%,transparent 100%);background-size:230px 210px;animation:star-drift 145s linear infinite reverse,star-twinkle 5s ease-in-out infinite alternate}
+.cosmic-orbit{position:absolute;display:block;border:1px solid #d5d6ff34;border-radius:50%;transform-origin:center;will-change:transform;animation:orbit-turn linear infinite}
+.cosmic-orbit-one{width:clamp(300px,39vw,590px);height:clamp(145px,17vw,245px);top:10%;right:-5%;transform:rotate(-23deg);animation-duration:56s}
+.cosmic-orbit-two{width:clamp(390px,52vw,760px);height:clamp(210px,25vw,360px);top:24%;right:-13%;border-color:#a7c6ff24;transform:rotate(29deg);animation-duration:83s;animation-direction:reverse}
+.cosmic-orbit-three{width:clamp(280px,35vw,510px);height:clamp(125px,15vw,220px);bottom:9%;left:12%;border-color:#ffdcad25;transform:rotate(-34deg);animation-duration:67s}
+.cosmic-planet{position:absolute;top:50%;left:0;display:block;width:15px;height:15px;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 17px currentColor,0 0 42px currentColor}
+.planet-lilac{color:#c5a3ff;background:radial-gradient(circle at 32% 28%,#fff 0,#d7b9ff 18%,#865ec8 56%,#35294f 100%)}
+.planet-blue{left:73%;width:20px;height:20px;color:#8fcaff;background:radial-gradient(circle at 35% 29%,#f6ffff 0,#a5ddff 17%,#508ac4 56%,#22305a 100%)}
+.planet-gold{left:28%;width:11px;height:11px;color:#ffd38c;background:radial-gradient(circle at 34% 27%,#fff6d7 0,#ffd28c 32%,#bc6c52 78%,#523250 100%)}
+.cosmic-moon{position:absolute;top:15%;left:16%;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8d9 0,#e7d6ff 40%,#9a8bc8 74%,#514d76 100%);box-shadow:0 0 22px #c8b7ff88,0 0 65px #9482e436;animation:moon-float 8s ease-in-out infinite}
+.cosmic-moon::after{content:"";position:absolute;width:42px;height:42px;top:-8px;right:-12px;border-radius:50%;background:#11142b}
+.sidebar{background:rgba(239,238,232,.84);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.main-content{background:rgba(245,244,239,.78);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.brand-mark.moon-mark{width:27px;height:27px;display:grid;place-items:center;transform:none;color:#9472d2}
+.moon-mark svg{display:block;width:28px;height:28px;overflow:visible;fill:currentColor}
+.moon-mark .moon-star{fill:#d2a9ff}
+:root[data-theme="dark"] body{background:radial-gradient(ellipse at 78% 25%,#25264a 0,transparent 39%),radial-gradient(ellipse at 19% 82%,#232449 0,transparent 34%),linear-gradient(135deg,#090d20 0%,#10142c 52%,#090d1c 100%)}
+:root[data-theme="dark"] .sidebar{background:rgba(29,34,30,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+:root[data-theme="dark"] .main-content{background:rgba(23,26,23,.80);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+:root[data-theme="dark"] .brand-mark.moon-mark{color:#d7c2ff}
+@keyframes orbit-turn{from{rotate:0deg}to{rotate:360deg}}
+@keyframes star-drift{from{translate:0 0}to{translate:-5% 4%}}
+@keyframes star-twinkle{from{opacity:.42}to{opacity:.86}}
+@keyframes nebula-drift{from{transform:translate3d(-1%,1%,0) scale(1)}to{transform:translate3d(2%,-2%,0) scale(1.06)}}
+@keyframes moon-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@media(max-width:720px){.cosmic-moon{top:10%;left:auto;right:9%;width:32px;height:32px}.cosmic-moon::after{width:31px;height:31px;top:-6px;right:-9px}.cosmic-orbit-one{right:-31%;top:17%}.cosmic-orbit-two{right:-50%;top:28%}.cosmic-orbit-three{left:-36%;bottom:14%}.main-content{background:rgba(245,244,239,.83)}}
+@media(prefers-reduced-motion:reduce){.cosmic-stars-far,.cosmic-stars-near,.cosmic-orbit,.cosmic-moon,.cosmic-nebula{animation:none!important}}
