@@ -217,20 +217,6 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-const chatPanel = $('#ai-chat-panel');
-const chatToggle = $('#ai-chat-toggle');
-const chatClose = $('#ai-chat-close');
-const chatForm = $('#ai-chat-form');
-const chatInput = $('#ai-chat-input');
-const chatMessages = $('#ai-chat-messages');
-const chatSend = $('#ai-chat-send');
-const chatSuggestions = $('#ai-chat-suggestions');
-const chatEndpoint = typeof window.MELLOW_CHAT_ENDPOINT === 'string' ? window.MELLOW_CHAT_ENDPOINT.trim() : '';
-const chatHistory = [];
-let chatBusy = false;
-if (!chatEndpoint) $('#ai-chat-footnote').textContent = 'Чат подготовлен; для ответов ИИ ещё нужен Worker и ключ Gemini. Не отправляй личные данные.';
-
-
 const languageSelect = $('#language-select');
 function applyLanguage() {
   const en = language === 'en';
@@ -263,12 +249,6 @@ function applyLanguage() {
     '.page-footer span': ['© mellow radio, 2026', 'Made by hand, with good taste', 'AMSTERDAM · '],
     '.player-track-copy strong': 'Demo preview',
     '.player-track-copy span': 'Synthesized sound',
-    '.ai-chat-kicker': 'MELLOW · AI',
-    '#ai-chat-title': 'Music assistant',
-    '#ai-chat-close': '×',
-    '#ai-chat-suggestions button': ['I want something calm', 'What should I play tonight?'],
-    '#ai-chat-footnote': chatEndpoint ? 'AI can make mistakes. Don’t share personal information.' : 'Chat is ready; connect the Worker and Gemini key to get AI replies. Don’t share personal information.',
-    '.ai-chat-launch > span:last-child': 'Ask AI',
     '#brightness-panel > label': 'Interface brightness ',
     '#brightness-help span': ['Dimmer', 'Brighter'],
     '#brightness-reset': 'Reset',
@@ -301,12 +281,6 @@ function applyLanguage() {
     '.page-footer span': ['© mellow radio, 2026', 'Собрано вручную, с хорошим чувством', 'АМСТЕРДАМ · '],
     '.player-track-copy strong': 'Демо-превью',
     '.player-track-copy span': 'Синтезированный звук',
-    '.ai-chat-kicker': 'MELLOW · AI',
-    '#ai-chat-title': 'Музыкальный помощник',
-    '#ai-chat-close': '×',
-    '#ai-chat-suggestions button': ['Хочу что-то спокойное', 'Что включить вечером?'],
-    '#ai-chat-footnote': chatEndpoint ? 'ИИ может ошибаться. Не отправляй личные данные.' : 'Чат подготовлен; для ответов ИИ ещё нужен Worker и ключ Gemini. Не отправляй личные данные.',
-    '.ai-chat-launch > span:last-child': 'Спросить ИИ',
     '#brightness-panel > label': 'Яркость интерфейса ',
     '#brightness-help span': ['Темнее', 'Светлее'],
     '#brightness-reset': 'Сбросить',
@@ -333,9 +307,6 @@ function applyLanguage() {
   $('#player-save').setAttribute('aria-label', en ? 'Save current demo' : 'Сохранить демо');
   $('.skip-link').textContent = en ? 'Skip to playlists' : 'Перейти к подборкам';
   $('.language-picker select').setAttribute('aria-label', en ? 'Language' : 'Язык');
-  $('#ai-chat-input').placeholder = en ? 'Write a message…' : 'Напиши сообщение…';
-  $('#ai-chat-close').setAttribute('aria-label', en ? 'Close chat' : 'Закрыть чат');
-  $('#ai-chat-send').setAttribute('aria-label', en ? 'Send message' : 'Отправить сообщение');
   $('#shuffle-control').setAttribute('aria-label', en ? 'Shuffle' : 'Перемешать');
   $('#previous').setAttribute('aria-label', en ? 'Previous track' : 'Предыдущий трек');
   $('#play-pause').setAttribute('aria-label', en ? (playing ? 'Pause' : 'Play') : (playing ? 'Приостановить' : 'Воспроизвести'));
@@ -367,7 +338,6 @@ function applyLanguage() {
   $('[data-play-daily]').setAttribute('aria-label', en ? 'Listen to Clear your mind' : 'Слушать Собраться с мыслями');
   $$('[data-open-track]').forEach((button, index) => button.setAttribute('aria-label', `${en ? 'Listen to playlist' : 'Слушать подборку'} ${directText['.card-copy h3'][index]}`));
   renderSpotifyTracks();
-  if (chatHistory.length === 0) setTextContent('#ai-chat-messages .assistant-message:first-child', en ? 'Hi! I can help find music for your mood and choose what to play.' : 'Привет! Подберу музыку под настроение и помогу выбрать, что включить.');
   setTheme(activeTheme);
 }
 function handleLanguageChange() {
@@ -381,73 +351,6 @@ function handleLanguageChange() {
 languageSelect.addEventListener('input', handleLanguageChange);
 languageSelect.addEventListener('change', handleLanguageChange);
 applyLanguage();
-
-function setChatOpen(open) {
-  chatPanel.hidden = !open;
-  chatToggle.setAttribute('aria-expanded', String(open));
-  if (open) chatInput.focus();
-  else chatToggle.focus();
-}
-function addChatMessage(kind, text) {
-  const message = document.createElement('div');
-  message.className = `ai-chat-message ${kind === 'user' ? 'user-message' : 'assistant-message'}`;
-  message.textContent = text;
-  chatMessages.append(message);
-  chatMessages.scrollTop = chatMessages.scrollHeight;
-  return message;
-}
-async function sendChatMessage(value) {
-  const text = value.trim();
-  if (!text || chatBusy) return;
-  chatInput.value = '';
-  addChatMessage('user', text);
-  if (!chatEndpoint) {
-    addChatMessage('assistant', tr('Чат пока не подключён к серверу ИИ. Нужны URL Cloudflare Worker и секретный ключ Gemini в настройках Cloudflare.', 'The chat is not connected to the AI server yet. A Cloudflare Worker URL and Gemini key are required.'));
-    return;
-  }
-
-  const nextHistory = [...chatHistory, { role: 'user', content: text }];
-  chatBusy = true;
-  chatInput.disabled = true;
-  chatSend.disabled = true;
-  chatSuggestions.hidden = true;
-  const loadingMessage = addChatMessage('assistant', tr('Подбираю ответ…', 'Thinking…'));
-  chatMessages.setAttribute('aria-busy', 'true');
-  try {
-    const response = await fetch(chatEndpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ messages: nextHistory.slice(-12), language }),
-    });
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok || typeof data.reply !== 'string') throw new Error(data.error || 'Не удалось получить ответ.');
-    loadingMessage.textContent = data.reply;
-    chatHistory.push({ role: 'user', content: text }, { role: 'assistant', content: data.reply });
-    if (chatHistory.length > 20) chatHistory.splice(0, chatHistory.length - 20);
-  } catch (_) {
-    loadingMessage.textContent = tr('Не получилось связаться с ИИ. Проверь подключение и попробуй ещё раз.', 'Could not reach the AI. Check your connection and try again.');
-  } finally {
-    chatBusy = false;
-    chatInput.disabled = false;
-    chatSend.disabled = false;
-    chatMessages.setAttribute('aria-busy', 'false');
-    chatInput.focus();
-    chatMessages.scrollTop = chatMessages.scrollHeight;
-  }
-}
-chatToggle.addEventListener('click', () => setChatOpen(chatPanel.hidden));
-chatClose.addEventListener('click', () => setChatOpen(false));
-chatForm.addEventListener('submit', (event) => {
-  event.preventDefault();
-  sendChatMessage(chatInput.value);
-});
-chatSuggestions.addEventListener('click', (event) => {
-  const suggestion = event.target.closest('button');
-  if (suggestion) sendChatMessage(suggestion.textContent);
-});
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && !chatPanel.hidden) setChatOpen(false);
-});
 
 function getAudio() {
   if (!audioContext) {
