@@ -45,67 +45,62 @@ function setTextContent(selector, values) {
 }
 
 
-const spotifyTracks = [
-  { id: '6c1ly1qdZbILblTz94usFG', title: 'Лампочки', artist: 'ARTIK & ASTI' },
-  { id: '6H7KQ2kxXbaxqXvVSxFEtT', title: 'Обнял, поцеловал', artist: 'Whole Lotta Swag' },
-  { id: '1uiTCSAidzJMbs6WX4vn8m', title: 'Царица', artist: 'ANNA ASTI' },
-  { id: '6rEZYxe7eeixorWRvY4U3v', title: 'Евродэнс.ru', artist: 'Icegergert' },
-  { id: '4Madyc0e7wYv1W8KllxuS8', title: 'ЭКСПОНАТ', artist: 'MIA BOYKA' },
+const youtubeTracks = [
+  { id: 'cEQ6-8J-P3I', title: 'Зачем', artist: '5sta Family' },
+  { id: 'vSfXINp1Kzg', title: 'Lampochki', artist: 'ARTIK & ASTI' },
+  { id: '04x3RshrpG8', title: 'ЭКСПОНАТ', artist: 'MIA BOYKA' },
+  { id: 'csjdMjXtMaA', title: 'Шпилька-каблучок', artist: 'Лолита' },
 ];
-const spotifyList = $('#spotify-track-list');
-const spotifyPlayer = $('#spotify-player');
-const spotifyStatus = $('#spotify-status');
-const spotifyPlaylistReset = $('#spotify-playlist-reset');
-const spotifyPlaylistUrl = 'https://open.spotify.com/embed/playlist/4rnr1zB3JdXTr4TDeF7ff5?utm_source=generator';
+const youtubeList = $('#youtube-track-list');
+const youtubePlayer = $('#youtube-player');
+const youtubeStatus = $('#youtube-status');
+const youtubePlaylistReset = $('#youtube-playlist-reset');
+const youtubePlaylistUrl = 'https://www.youtube-nocookie.com/embed/videoseries?list=PLT0uQvHllNyA&rel=0';
 const trackLabel = (track) => `${track.title} — ${track.artist}`;
 const favoriteTracks = new Set();
 try {
-  const savedFavorites = JSON.parse(localStorage.getItem('mellow-favorite-spotify') || '[]');
+  const savedFavorites = JSON.parse(localStorage.getItem('mellow-favorite-youtube') || '[]');
   if (Array.isArray(savedFavorites)) savedFavorites.forEach((id) => {
-    if (spotifyTracks.some((track) => track.id === id)) favoriteTracks.add(id);
+    if (youtubeTracks.some((track) => track.id === id)) favoriteTracks.add(id);
   });
 } catch (_) {}
-let currentSpotifyId = null;
-function selectSpotifyTrack(track, row) {
-  currentSpotifyId = track.id;
-  spotifyPlayer.src = `https://open.spotify.com/embed/track/${track.id}?utm_source=generator`;
-  spotifyPlayer.title = `Spotify — ${trackLabel(track)}`;
-  spotifyPlayer.style.height = '152px';
-  spotifyPlayer.style.minHeight = '152px';
-  spotifyStatus.textContent = `${spotifyTracks.findIndex((item) => item.id === track.id) + 1} ${tr('из', 'of')} ${spotifyTracks.length} · ${trackLabel(track)}`;
-  spotifyPlaylistReset.hidden = false;
-  $$('.spotify-track-row').forEach((item) => {
+let currentYoutubeId = null;
+function selectYoutubeTrack(track, row) {
+  currentYoutubeId = track.id;
+  youtubePlayer.src = `https://www.youtube-nocookie.com/embed/${track.id}?list=PLT0uQvHllNyA&rel=0`;
+  youtubePlayer.title = `YouTube Music — ${trackLabel(track)}`;
+  youtubeStatus.textContent = `${youtubeTracks.findIndex((item) => item.id === track.id) + 1} ${tr('из', 'of')} ${youtubeTracks.length} · ${trackLabel(track)}`;
+  youtubePlaylistReset.hidden = false;
+  $$('.youtube-track-row').forEach((item) => {
     item.classList.toggle('is-current', item === row);
-    $('.spotify-track-select', item).setAttribute('aria-pressed', String(item === row));
+    $('.youtube-track-select', item).setAttribute('aria-pressed', String(item === row));
   });
 }
-function showSpotifyPlaylist() {
-  currentSpotifyId = null;
-  spotifyPlayer.src = spotifyPlaylistUrl;
-  spotifyPlayer.title = tr('Spotify — Мой плейлист № 2', 'Spotify — My Playlist No. 2');
-  spotifyPlayer.style.height = '352px';
-  spotifyPlayer.style.minHeight = '';
-  spotifyStatus.textContent = tr('Плейлист · 5 треков', 'Playlist · 5 tracks');
-  spotifyPlaylistReset.hidden = true;
-  $$('.spotify-track-row').forEach((item) => {
+function showYoutubePlaylist() {
+  currentYoutubeId = null;
+  youtubePlayer.src = youtubePlaylistUrl;
+  youtubePlayer.title = tr('YouTube Music — треки Mellow', 'YouTube Music — Mellow tracks');
+  youtubeStatus.textContent = tr('Плейлист · 4 трека', 'Playlist · 4 tracks');
+  youtubePlaylistReset.hidden = true;
+  $$('.youtube-track-row').forEach((item) => {
     item.classList.remove('is-current');
-    $('.spotify-track-select', item).setAttribute('aria-pressed', 'false');
+    $('.youtube-track-select', item).setAttribute('aria-pressed', 'false');
   });
 }
-spotifyPlaylistReset.addEventListener('click', showSpotifyPlaylist);
+youtubePlaylistReset.addEventListener('click', showYoutubePlaylist);
 
-function renderSpotifyTracks() {
-  const orderedTracks = [...spotifyTracks].sort((a, b) => Number(favoriteTracks.has(b.id)) - Number(favoriteTracks.has(a.id)));
-  spotifyList.replaceChildren();
+function renderYoutubeTracks() {
+  const orderedTracks = [...youtubeTracks].sort((a, b) => Number(favoriteTracks.has(b.id)) - Number(favoriteTracks.has(a.id)));
+  youtubeList.replaceChildren();
   orderedTracks.forEach((track, index) => {
     const row = document.createElement('div');
-    row.className = 'spotify-track-row';
-    row.classList.toggle('is-current', track.id === currentSpotifyId);
+    row.className = 'youtube-track-row';
+    row.classList.toggle('is-current', track.id === currentYoutubeId);
     const selectButton = document.createElement('button');
     selectButton.type = 'button';
-    selectButton.className = 'spotify-track-select';
-    selectButton.setAttribute('aria-label', tr(`Выбрать ${trackLabel(track)} в плеере Spotify`, `Load ${trackLabel(track)} in the Spotify player`));
-    selectButton.setAttribute('aria-pressed', String(track.id === currentSpotifyId));
+    selectButton.className = 'youtube-track-select';
+    selectButton.setAttribute('aria-label', tr(`Включить ${trackLabel(track)} в плеере YouTube Music`, `Play ${trackLabel(track)} in the YouTube Music player`));
+    selectButton.setAttribute('aria-pressed', String(track.id === currentYoutubeId));
     const number = document.createElement('span');
     number.className = 'apple-song-number';
     number.textContent = String(index + 1).padStart(2, '0');
@@ -117,30 +112,30 @@ function renderSpotifyTracks() {
     artist.textContent = track.artist;
     copy.append(title, artist);
     selectButton.append(number, copy);
-    selectButton.addEventListener('click', () => selectSpotifyTrack(track, row));
+    selectButton.addEventListener('click', () => selectYoutubeTrack(track, row));
 
     const rowActions = document.createElement('div');
-    rowActions.className = 'spotify-row-actions';
+    rowActions.className = 'youtube-row-actions';
     const loadButton = document.createElement('button');
     loadButton.type = 'button';
-    loadButton.className = 'spotify-load-button';
-    loadButton.setAttribute('aria-label', tr(`Выбрать ${trackLabel(track)} в плеере`, `Load ${trackLabel(track)} in player`));
+    loadButton.className = 'youtube-load-button';
+    loadButton.setAttribute('aria-label', tr(`Включить ${trackLabel(track)} в плеере`, `Play ${trackLabel(track)} in player`));
     const loadLabel = document.createElement('span');
     loadLabel.className = 'apple-song-action';
-    loadLabel.textContent = tr('▶ Выбрать', '▶ Load');
+    loadLabel.textContent = tr('▶ Включить', '▶ Play');
     loadButton.append(loadLabel);
-    loadButton.addEventListener('click', () => selectSpotifyTrack(track, row));
+    loadButton.addEventListener('click', () => selectYoutubeTrack(track, row));
 
     const favoriteButton = document.createElement('button');
     favoriteButton.type = 'button';
-    favoriteButton.className = 'spotify-favorite';
+    favoriteButton.className = 'youtube-favorite';
     const isFavorite = favoriteTracks.has(track.id);
     const favoriteIcon = document.createElement('span');
-    favoriteIcon.className = 'spotify-favorite-icon';
+    favoriteIcon.className = 'youtube-favorite-icon';
     favoriteIcon.setAttribute('aria-hidden', 'true');
     favoriteIcon.textContent = isFavorite ? '♥' : '♡';
     const favoriteLabel = document.createElement('span');
-    favoriteLabel.className = 'spotify-favorite-label';
+    favoriteLabel.className = 'youtube-favorite-label';
     favoriteLabel.textContent = isFavorite ? tr('В избранном', 'In favorites') : tr('В избранное', 'Add to favorites');
     favoriteButton.append(favoriteIcon, favoriteLabel);
     favoriteButton.setAttribute('aria-pressed', String(isFavorite));
@@ -149,16 +144,16 @@ function renderSpotifyTracks() {
       const willBeFavorite = !favoriteTracks.has(track.id);
       if (willBeFavorite) favoriteTracks.add(track.id);
       else favoriteTracks.delete(track.id);
-      try { localStorage.setItem('mellow-favorite-spotify', JSON.stringify([...favoriteTracks])); } catch (_) {}
-      renderSpotifyTracks();
+      try { localStorage.setItem('mellow-favorite-youtube', JSON.stringify([...favoriteTracks])); } catch (_) {}
+      renderYoutubeTracks();
       showToast(willBeFavorite ? tr(`«${trackLabel(track)}» добавлен в избранное`, `“${trackLabel(track)}” added to favorites`) : tr(`«${trackLabel(track)}» убран из избранного`, `“${trackLabel(track)}” removed from favorites`));
     });
     rowActions.append(loadButton, favoriteButton);
     row.append(selectButton, rowActions);
-    spotifyList.append(row);
+    youtubeList.append(row);
   });
 }
-renderSpotifyTracks();
+renderYoutubeTracks();
 
 function showToast(message) {
   const toast = $('#toast');
@@ -241,11 +236,11 @@ function applyLanguage() {
     '.card-copy p': ['Warm indie folk · 36 min', 'Electronic on the go · 42 min', 'Wordless ambient · 55 min', 'Jazz and quiet soul · 31 min'],
     '.tracks-section .section-eyebrow': 'YOUR LIST',
     '.empty-state': 'Nothing found. Try another mood.',
-    '.tracks-section .demo-note': 'Choose a track, then press play in the official Spotify embed. Full playback may depend on your Spotify account. The Mellow player below is a separate synthesized demo.',
+    '.tracks-section .demo-note': 'Choose a song to load it in the official YouTube player. Playback and embedding depend on YouTube availability and video settings. The Mellow player below is a separate synthesized demo.',
     '.track-heading h2': 'Listen right here',
-    '.track-heading > span': 'Spotify · embedded player',
+    '.track-heading > span': 'YouTube Music · embedded player',
     '.apple-list-heading span': ['PLAYLIST TRACKS', '♥ Favorites appear first'],
-    '#spotify-playlist-reset': 'Back to playlist',
+    '#youtube-playlist-reset': 'Back to playlist',
     '.page-footer span': ['© mellow radio, 2026', 'Made by hand, with good taste', 'AMSTERDAM · '],
     '.player-track-copy strong': 'Demo preview',
     '.player-track-copy span': 'Synthesized sound',
@@ -273,11 +268,11 @@ function applyLanguage() {
     '.card-copy p': ['Тёплый инди-фолк · 36 мин', 'Электроника на ходу · 42 мин', 'Эмбиент без слов · 55 мин', 'Джаз и тихий соул · 31 мин'],
     '.tracks-section .section-eyebrow': 'ТВОЙ СПИСОК',
     '.empty-state': 'Пока ничего не нашлось. Попробуй другое настроение.',
-    '.tracks-section .demo-note': 'Выбери трек, затем нажми ▶ в официальном встроенном плеере Spotify. Полное воспроизведение может зависеть от аккаунта. Нижний плеер Mellow — отдельное синтезированное демо.',
+    '.tracks-section .demo-note': 'Выбери песню, чтобы открыть её в официальном плеере YouTube. Воспроизведение и возможность встраивания зависят от YouTube и настроек видео. Нижний плеер Mellow — отдельное синтезированное демо.',
     '.track-heading h2': 'Слушай прямо здесь',
-    '.track-heading > span': 'Spotify · встроенный плеер',
+    '.track-heading > span': 'YouTube Music · встроенный плеер',
     '.apple-list-heading span': ['ТРЕКИ ПЛЕЙЛИСТА', '♥ избранное будет сверху'],
-    '#spotify-playlist-reset': 'Весь плейлист',
+    '#youtube-playlist-reset': 'Весь плейлист',
     '.page-footer span': ['© mellow radio, 2026', 'Собрано вручную, с хорошим чувством', 'АМСТЕРДАМ · '],
     '.player-track-copy strong': 'Демо-превью',
     '.player-track-copy span': 'Синтезированный звук',
@@ -327,17 +322,17 @@ function applyLanguage() {
   document.title = en ? 'Mellow — music for your mood' : 'Mellow — музыка под настроение';
   $('meta[name="description"]').content = en ? 'Mellow — curated music for every mood. Find your sound today.' : 'Mellow — музыкальные подборки для любого настроения. Находи свой звук сегодня.';
   languageSelect.value = language;
-  const selectedSpotifyTrack = spotifyTracks.find((track) => track.id === currentSpotifyId);
-  spotifyStatus.textContent = selectedSpotifyTrack
-    ? `${spotifyTracks.findIndex((track) => track.id === currentSpotifyId) + 1} ${en ? 'of' : 'из'} ${spotifyTracks.length} · ${trackLabel(selectedSpotifyTrack)}`
-    : tr('Плейлист · 5 треков', 'Playlist · 5 tracks');
-  spotifyPlayer.title = selectedSpotifyTrack
-    ? `${en ? 'Spotify player' : 'Плеер Spotify'} — ${trackLabel(selectedSpotifyTrack)}`
-    : tr('Spotify — Мой плейлист № 2', 'Spotify — My Playlist No. 2');
+  const selectedYoutubeTrack = youtubeTracks.find((track) => track.id === currentYoutubeId);
+  youtubeStatus.textContent = selectedYoutubeTrack
+    ? `${youtubeTracks.findIndex((track) => track.id === currentYoutubeId) + 1} ${en ? 'of' : 'из'} ${youtubeTracks.length} · ${trackLabel(selectedYoutubeTrack)}`
+    : tr('Плейлист · 4 трека', 'Playlist · 4 tracks');
+  youtubePlayer.title = selectedYoutubeTrack
+    ? `${en ? 'YouTube Music player' : 'Плеер YouTube Music'} — ${trackLabel(selectedYoutubeTrack)}`
+    : tr('YouTube Music — треки Mellow', 'YouTube Music — Mellow tracks');
   $('[data-play-feature]').setAttribute('aria-label', en ? 'Listen to Night drive playlist' : 'Слушать подборку Ночной маршрут');
   $('[data-play-daily]').setAttribute('aria-label', en ? 'Listen to Clear your mind' : 'Слушать Собраться с мыслями');
   $$('[data-open-track]').forEach((button, index) => button.setAttribute('aria-label', `${en ? 'Listen to playlist' : 'Слушать подборку'} ${directText['.card-copy h3'][index]}`));
-  renderSpotifyTracks();
+  renderYoutubeTracks();
   setTheme(activeTheme);
 }
 function handleLanguageChange() {

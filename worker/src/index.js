@@ -1,9 +1,8 @@
 const CATALOG = [
-  'Лампочки — ARTIK & ASTI',
-  'Обнял, поцеловал — Whole Lotta Swag',
-  'Царица — ANNA ASTI',
-  'Евродэнс.ru — Icegergert',
+  'Зачем — 5sta Family',
+  'Lampochki — ARTIK & ASTI',
   'ЭКСПОНАТ — MIA BOYKA',
+  'Шпилька-каблучок — Лолита',
 ];
 
 function systemPrompt(language) {
