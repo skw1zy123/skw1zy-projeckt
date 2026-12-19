@@ -1,0 +1,2 @@
+# Лёгкий набор Qt-модулей (QtCore, QtGui, QtWidgets) — этого достаточно
+PySide6-Essentials>=6.5
